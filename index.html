@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Tetris</title>
+
+	<link rel="stylesheet" href="css/styles.css">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
+</head>
+<body>
+	<div class="col-md-12">
+		<div id="tetris">
+			<canvas id="scene"></canvas>
+			<div id="gameOver">
+				<h1>Game Over !</h1>
+				<h3>Score: <span id="finalScore">0</span></h3>
+				<h2><a href="#" id="restart">Restart</a></h2>
+				
+			</div>
+			<div id="side">
+				<div id="info">
+					<h1 id="levelInfo">Level: <br><span id="level">1</span></h1>
+					<h2 id="scoreInfo">Score: <br><span id="score" >0</span></h2>
+					<div id="rewardInfo" class="invisible">+<span id="reward">0</span></div>
+					<canvas id="preview"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-12">
+		<input type="button" id="btn_up" class="btn btn-danger" value="Up" />
+		<input type="button" id="btn_down" class="btn btn-danger" value="Down" />
+		<input type="button" id="btn_left" class="btn btn-danger" value="Left" />
+		<input type="button" id="btn_right" class="btn btn-danger" value="Right" />
+		<input type="button" id="btn_bottom" class="btn btn-danger" value="Bottom" />
+	</div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW" crossorigin="anonymous"></script>
+<script src="dist/tetris.js"></script>
+<script>
+	(function(){
+		var tetris = new Tetris('tetris');
+		tetris.start();
+	})();
+</script>
+</html>
