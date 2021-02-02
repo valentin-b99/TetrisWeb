@@ -1,0 +1,6 @@
+AH00112: Warning: DocumentRoot [/usr/local/apache2/htdocs/demoproject/public] does not exist
+AH00112: Warning: DocumentRoot [/usr/local/apache2/htdocs/symfony/public] does not exist
+AH00112: Warning: DocumentRoot [/usr/local/apache2/htdocs/training/public] does not exist
+[Tue Feb 02 11:06:10.209449 2021] [mpm_event:notice] [pid 1:tid 140089445377152] AH00489: Apache/2.4.46 (Unix) OpenSSL/1.1.1d configured -- resuming normal operations
+[Tue Feb 02 11:06:10.211983 2021] [core:notice] [pid 1:tid 140089445377152] AH00094: Command line: 'httpd -D FOREGROUND'
+[Tue Feb 02 11:06:57.262613 2021] [mpm_event:notice] [pid 1:tid 140089445377152] AH00492: caught SIGWINCH, shutting down gracefully
