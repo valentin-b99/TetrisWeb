@@ -1,52 +1,48 @@
 version: '3.7'
 
 services:
-    httpd:
-        container_name: apache_tetris
-        restart: on-failure
-        image: httpd:2.4
-        ports: 
-            - 80:80
-            - 443:443
-        volumes:
-            - ./docker/apache/httpd.conf:/usr/local/apache2/conf/httpd.conf:delegated
-            - ./docker/apache/vhosts/:/usr/local/apache2/conf/vhosts:delegated
-            - ./docker/apache/ssl/localhost.crt:/usr/local/apache2/conf/server.crt:delegated
-            - ./docker/apache/ssl/localhost.key:/usr/local/apache2/conf/server.key:delegated
-            - ./www/:/usr/local/apache2/htdocs:delegated
-            - ./docker/apache/logs/:/var/log/apache2:delegated
-        depends_on:
-            - php
+  nginx:
+    build:
+      context: .
+      dockerfile: ./docker/nginx/Dockerfile
+    image: tetris/nginx
+    container_name: nginx_tetris
+    restart: always
+    volumes:
+      - .:/app
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php-fpm
+    ports:
+      - 80:80
 
-    php:
-        container_name: php_tetris
-        restart: on-failure
-        build: ./docker/php73/
-        expose:
-            - 9009
-        volumes:
-            - ./www/:/usr/local/apache2/htdocs:delegated
-            - ./docker/php73/php-ini-overrides.ini:/etc/php/7.3/fpm/conf.d/99-overrides.ini:delegated
-            - ./docker/php73/logs/:/var/log/php:delegated
-            - ./docker/php73/ssmtp.conf:/etc/ssmtp/ssmtp.conf:ro
-            - ./docker/php73/php-mail.conf:/usr/local/etc/php/conf.d/mail.ini:ro
-        extra_hosts:
-            - dockerhostip:10.0.75.1
-        depends_on:
-            - mysqldb
+  php-fpm:
+    build:
+      context: .
+      dockerfile: ./docker/php-fpm/Dockerfile
+    image: tetris/php-fpm
+    container_name: tetris
+    restart: always
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      - sql
 
-    mysqldb:
-        container_name: mysql_tetris
-        restart: on-failure
-        image: mysql:5.7
-        expose:
-            - 3306
-        ports:
-            - 3306:3306
-        volumes:
-            - ./docker/mysql/data/:/var/lib/mysql:delegated
-        environment:
-            MYSQL_ROOT_PASSWORD: mysql
-            MYSQL_DATABASE: mydb
-            MYSQL_USER: mydbuser
-            MYSQL_PASSWORD: mydbpassword
+  sql:
+    container_name: sql_tetris
+    restart: always
+    image: mariadb:10.5
+    ports:
+      - 3307:3306
+    volumes:
+      - sql-data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: tetris
+      MYSQL_USER: mydbuser
+      MYSQL_PASSWORD: mydbpassword
+
+volumes:
+  sql-data:
