@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\MyTools;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
@@ -31,25 +32,29 @@ class DefaultController extends MyAbstractController
     }
 
     /**
-     * @Route("/register-test", name="register_test")
+     * @Route("/register", name="register")
      */
-    public function registertest(UserPasswordEncoderInterface $passwordEncoder): Response
+    public function register(UserPasswordEncoderInterface $passwordEncoder): Response
     {
-        // Retrieve the entity manager
+        $request = Request::createFromGlobals();
+
+        if ($request->getMethod() === 'GET')
+            return $this->render('default/register.html.twig');
+
+        //If POST:
         $entityManager = $this->getDoctrine()->getManager();
-        
-        // Create a new user with random data
+
         $user = new User();
         $user
-            ->setUsername("testtest")
-            ->setEmail("dev@testris.com")
+            ->setUsername($request->get('username'))
+            ->setEmail($request->get('email'))
             ->setPassword($passwordEncoder->encodePassword(
                 $user,
-                'password'
+                $request->get('password')
             ))
-            ->setFirstname("Test")
-            ->setLastname("Test");
-        
+            ->setFirstname($request->get('firstname'))
+            ->setLastname($request->get('lastname'));
+
         $entityManager->persist($user);
         $entityManager->flush();
 
