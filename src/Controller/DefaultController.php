@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\MyTools;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
@@ -10,7 +10,9 @@ use Symfony\Component\Routing\Annotation\Route;
 use App\Entity\User;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface; // Import the Password Encoder Interface
 
-class DefaultController extends AbstractController
+use App\MyAbstractController;
+
+class DefaultController extends MyAbstractController
 {
     /**
      * @Route("/", name="index")
@@ -51,8 +53,6 @@ class DefaultController extends AbstractController
         $entityManager->persist($user);
         $entityManager->flush();
 
-        return new Response(
-            '<html><body>Test User Registered Succesfully</body></html>'
-        );
+        return MyTools::createJsonResponseObject(true, "Test User Registered Succesfully");
     }
 }
