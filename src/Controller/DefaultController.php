@@ -77,12 +77,29 @@ class DefaultController extends MyAbstractController
     private function createUserForm(User $user): FormInterface
     {
         return $this->createFormBuilder($user)
-            ->add('firstname', TextType::class, array('required' => true))
-            ->add('lastname', TextType::class, array('required' => true))
-            ->add('username', TextType::class, array('required' => true))
-            ->add('email', TextType::class, array('required' => true))
-            ->add('password', PasswordType::class, array('required' => true))
-            ->add('save', SubmitType::class, ['label' => 'Register'])
+            ->add('firstname', TextType::class, array(
+                'required' => true,
+                'label' => "Firstname: "
+            ))
+            ->add('lastname', TextType::class, array(
+                'required' => true,
+                'label' => "Lastname: "
+            ))
+            ->add('username', TextType::class, array(
+                'required' => true,
+                'label' => "Username: "
+            ))
+            ->add('email', TextType::class, array(
+                'required' => true,
+                'label' => "E-mail: "
+            ))
+            ->add('password', PasswordType::class, array(
+                'required' => true,
+                'label' => "Password: "
+            ))
+            ->add('save', SubmitType::class, array(
+                'label' => 'Register'
+            ))
             ->getForm();
     }
 
