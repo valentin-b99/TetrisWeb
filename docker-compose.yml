@@ -28,14 +28,16 @@ services:
     env_file:
       - .env
     depends_on:
-      - sql
+      - sqldb
 
-  sql:
+  sqldb:
     container_name: sql_tetris
     restart: on-failure
     image: mariadb:10.5
+    expose:
+      - 3306
     ports:
-      - 3307:3306
+      - 3306:3306
     volumes:
       - sql-data:/var/lib/mysql
     environment:
