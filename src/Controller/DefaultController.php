@@ -105,9 +105,7 @@ class DefaultController extends MyAbstractController
             $entityManager->persist($new_user);
             $entityManager->flush();
 
-            //@TODO: Login
             return $guard->authenticateUserAndHandleSuccess($new_user, $request, $login, 'index');
-            //return $this->redirectToRoute('index');
         }
 
         return $this->render('default/register.html.twig', array(
