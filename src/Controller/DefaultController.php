@@ -17,9 +17,12 @@ use App\Entity\User;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface; // Import the Password Encoder Interface
 
 use App\MyAbstractController;
+use Symfony\Component\Security\Guard\GuardAuthenticatorHandler;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
+
+use App\Security\LoginFormAuthenticator;
 
 class DefaultController extends MyAbstractController
 {
@@ -47,7 +50,7 @@ class DefaultController extends MyAbstractController
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         //Check if user is already logged in
-        if (($user = $this->getUser()) !== null)
+        if ($this->isGranted('IS_AUTHENTICATED_FULLY') || ($user = $this->getUser()) !== null)
             return $this->redirectToRoute('index');
 
         // Get the login error if there is one
@@ -72,16 +75,18 @@ class DefaultController extends MyAbstractController
 
     /**
      * @Route("/register", name="register")
+     * @param Request $request
      * @param UserPasswordEncoderInterface $passwordEncoder
+     * @param LoginFormAuthenticator $login
+     * @param GuardAuthenticatorHandler $guard
      * @return Response
      */
-    public function register(UserPasswordEncoderInterface $passwordEncoder): Response
+    public function register(Request $request, UserPasswordEncoderInterface $passwordEncoder, LoginFormAuthenticator $login, GuardAuthenticatorHandler $guard): Response
     {
         //Check if user is already logged in
-        if (($user = $this->getUser()) !== null)
+        if ($this->isGranted('IS_AUTHENTICATED_FULLY') || ($user = $this->getUser()) !== null)
             return $this->redirectToRoute('index');
 
-        $request = Request::createFromGlobals();
         $user = new User();
         $form = $this->createUserForm($user);
         $form->handleRequest($request);
@@ -101,7 +106,8 @@ class DefaultController extends MyAbstractController
             $entityManager->flush();
 
             //@TODO: Login
-            return $this->redirectToRoute('index');
+            return $guard->authenticateUserAndHandleSuccess($new_user, $request, $login, 'index');
+            //return $this->redirectToRoute('index');
         }
 
         return $this->render('default/register.html.twig', array(
