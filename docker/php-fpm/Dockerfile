@@ -1,5 +1,5 @@
 # Dev image
-FROM php:7.3-fpm-alpine AS dev
+FROM php:7.4-fpm-alpine AS dev
 
 ## Install system dependencies
 RUN apk update && \
