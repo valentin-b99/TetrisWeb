@@ -17,6 +17,9 @@ use App\Entity\User;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface; // Import the Password Encoder Interface
 
 use App\MyAbstractController;
+use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class DefaultController extends MyAbstractController
 {
@@ -37,10 +40,47 @@ class DefaultController extends MyAbstractController
     }
 
     /**
+     * @Route("/login", name="login")
+     * @param AuthenticationUtils $authenticationUtils
+     * @return Response
+     */
+    public function login(AuthenticationUtils $authenticationUtils): Response
+    {
+        //Check if user is already logged in
+        if (($user = $this->getUser()) !== null)
+            return $this->redirectToRoute('index');
+
+        // Get the login error if there is one
+        $error = $authenticationUtils->getLastAuthenticationError();
+
+        // Retrive the last email entered by the user
+        $lastUsername = $authenticationUtils->getLastUsername();
+
+        return $this->render('security/login.html.twig', [
+            'last_username' => $lastUsername,
+            'error' => $error
+        ]);
+    }
+
+    /**
+     * @Route("/logout", name="logout")
+     */
+    public function logout()
+    {
+        // controller can be blank: it will never be executed!
+    }
+
+    /**
      * @Route("/register", name="register")
+     * @param UserPasswordEncoderInterface $passwordEncoder
+     * @return Response
      */
     public function register(UserPasswordEncoderInterface $passwordEncoder): Response
     {
+        //Check if user is already logged in
+        if (($user = $this->getUser()) !== null)
+            return $this->redirectToRoute('index');
+
         $request = Request::createFromGlobals();
         $user = new User();
         $form = $this->createUserForm($user);
@@ -95,41 +135,22 @@ class DefaultController extends MyAbstractController
             ))
             ->add('password', PasswordType::class, array(
                 'required' => true,
-                'label' => "Password: "
+                'label' => "Password: ",
+                'constraints' => array(
+                    new NotBlank([
+                        'message' => 'Please enter a password',
+                    ]),
+                    new Length([
+                        'min' => 6,
+                        'minMessage' => 'Your password should be at least {{ limit }} characters',
+                        // max length allowed by Symfony for security reasons
+                        'max' => 4096,
+                    ]),
+                ),
             ))
             ->add('save', SubmitType::class, array(
                 'label' => 'Register'
             ))
             ->getForm();
     }
-
-    /**
-     * @Route("/register", name="register")
-     */
-    /*public function register(UserPasswordEncoderInterface $passwordEncoder): Response
-    {
-        $request = Request::createFromGlobals();
-
-        if ($request->getMethod() === 'GET')
-            return $this->render('default/register.html.twig');
-
-        //If POST:
-        $entityManager = $this->getDoctrine()->getManager();
-
-        $user = new User();
-        $user
-            ->setUsername($request->get('username'))
-            ->setEmail($request->get('email'))
-            ->setPassword($passwordEncoder->encodePassword(
-                $user,
-                $request->get('password')
-            ))
-            ->setFirstname($request->get('firstname'))
-            ->setLastname($request->get('lastname'));
-
-        $entityManager->persist($user);
-        $entityManager->flush();
-
-        return MyTools::createJsonResponseObject(true, "Test User Registered Succesfully");
-    }*/
 }
