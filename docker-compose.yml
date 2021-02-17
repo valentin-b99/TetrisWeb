@@ -35,9 +35,9 @@ services:
     restart: on-failure
     image: mariadb:10.5
     expose:
-      - 3306
+      - 3307
     ports:
-      - 3306:3306
+      - 3307:3306
     volumes:
       - sql-data:/var/lib/mysql
     environment:

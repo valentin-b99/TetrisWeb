@@ -88,11 +88,33 @@ body {
     padding: 0 7px;
 }
 .gameboy .gameboy-buttons .white-button {
+    position: relative;
     width: 35px;
     height: 35px;
     background: #fff;
     border: 3px solid #010101;
     border-radius: 50px;
+    outline: none;
+}
+
+.gameboy .gameboy-buttons .white-button:focus {
+    background: #c2c2c2;
+}
+
+.gameboy .gameboy-buttons .white-button .button-icon {
+    width: 10px;
+    position: absolute;
+}
+
+.gameboy .gameboy-buttons .white-button .button-icon.horizontally {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.gameboy .gameboy-buttons .white-button .button-icon.bottom {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -21px;
 }
 
 .gameboy .gameboy-buttons .small-button-wrapper {
@@ -110,6 +132,27 @@ body {
     height: 13px;
     background-color: #404040;
     border-radius: 100px;
+    border: none;
+    outline: none;
+}
+
+.gameboy .gameboy-buttons .small-button-wrapper .small-button:focus {
+    background-color: #282828;
+}
+
+.gameboy .gameboy-buttons .small-button-wrapper .small-button .button-text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -17px;
+    text-transform: uppercase;
+    color: #6F6D7B;
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: -0.03em;
 }
 
 .gameboy .gameboy-footer {

@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Point.P Tetris - {% block title %}{% endblock %}</title>
         <meta name="description" content="Jeu collaboratif de Point.P basé sur le jeu Tetris.">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
         <link rel="stylesheet" href="{{ asset('css/base.css') }}">
         {% block stylesheets %}{% endblock %}
@@ -21,28 +22,42 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="left-buttons">
                         <div class="buttons-wrapper">
-                            <div class="white-button"></div>
+                            <button type="button" id="gameboy-button-left" class="white-button">
+                                <img src="{{ asset('images/gameboy/arrow.svg') }}" alt="<" class="button-icon horizontally" style="left: -21px; transform: rotate(180deg) translateY(50%);" />
+                            </button>
                             <div class="dot"></div>
-                            <div class="white-button"></div>
+                            <button type="button" id="gameboy-button-right" class="white-button">
+                                <img src="{{ asset('images/gameboy/arrow.svg') }}" alt=">" class="button-icon horizontally" style="right: -21px;" />
+                            </button>
                         </div>
                         <div class="button-bottom-wrapper">
-                            <div class="white-button"></div>
+                            <button type="button" id="gameboy-button-bottom" class="white-button">
+                                <img src="{{ asset('images/gameboy/arrow.svg') }}" alt="⌄" class="button-icon bottom" style="transform: rotate(90deg) translateY(50%);" />
+                            </button>
                         </div>
                     </div>
                     <div class="right-buttons">
                         <div class="buttons-wrapper">
-                            <div class="white-button"></div>
+                            <button type="button" id="gameboy-button-double-down" class="white-button">
+                                <img src="{{ asset('images/gameboy/double-arrow.svg') }}" alt="︾" class="button-icon bottom" style="bottom: -26px;" />
+                            </button>
                             <div class="dot"></div>
-                            <div class="white-button"></div>
+                            <button type="button" id="gameboy-button-rotate" class="white-button">
+                                <img src="{{ asset('images/gameboy/rotating-arrow.svg') }}" alt="⟳" class="button-icon bottom" />
+                            </button>
                         </div>
                     </div>
                 </div>
                 <div class="bottom-buttons">
                     <div class="small-button-wrapper">
-                        <div class="small-button"></div>
+                        <button type="button" class="small-button">
+                            <div class="button-text">Sound</div>
+                        </button>
                     </div>
                     <div class="small-button-wrapper">
-                        <div class="small-button"></div>
+                        <button type="button" class="small-button">
+                            <div class="button-text">Menu</div>
+                        </button>
                     </div>
                 </div>
                 <div class="gameboy-footer">
