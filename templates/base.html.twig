@@ -2,13 +2,59 @@
 <html>
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Point.P Tetris - {% block title %}{% endblock %}</title>
         <meta name="description" content="Jeu collaboratif de Point.P basé sur le jeu Tetris.">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
+        <link rel="stylesheet" href="{{ asset('css/base.css') }}">
         {% block stylesheets %}{% endblock %}
-
         {% block javascripts %}{% endblock %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <div class="gameboy">
+            <div class="gameboy-screen">
+                <div class="gameboy-background"></div>
+                {% block body %}{% endblock %}
+            </div>
+            <div class="gameboy-divider"></div>
+            <div class="gameboy-buttons">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="left-buttons">
+                        <div class="buttons-wrapper">
+                            <div class="white-button"></div>
+                            <div class="dot"></div>
+                            <div class="white-button"></div>
+                        </div>
+                        <div class="button-bottom-wrapper">
+                            <div class="white-button"></div>
+                        </div>
+                    </div>
+                    <div class="right-buttons">
+                        <div class="buttons-wrapper">
+                            <div class="white-button"></div>
+                            <div class="dot"></div>
+                            <div class="white-button"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bottom-buttons">
+                    <div class="small-button-wrapper">
+                        <div class="small-button"></div>
+                    </div>
+                    <div class="small-button-wrapper">
+                        <div class="small-button"></div>
+                    </div>
+                </div>
+                <div class="gameboy-footer">
+                    <div class="gameboy-angle">
+                        <div class="gameboy-grid"></div>
+                        <div class="gameboy-grid"></div>
+                        <div class="gameboy-grid"></div>
+                        <div class="gameboy-grid"></div>
+                        <div class="gameboy-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </body>
 </html>
