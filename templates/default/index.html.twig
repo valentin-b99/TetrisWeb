@@ -10,12 +10,10 @@
     {% include 'default/components/logo.html.twig' %}
 
     <div class="gameboy-screen-menu">
-        <div class="gameboy-buttons-selectable">
-            {% include 'default/components/button.html.twig' with {'href': path('login'), 'content': 'Se connecter'} %}
-            {% include 'default/components/button.html.twig' with {'href': path('register'), 'content': "S'enregistrer"} %}
-            {% include 'default/components/button.html.twig' with {'href': path('game'), 'content': 'Jouer sans inscription'} %}
-            {% include 'default/components/button.html.twig' with {'href': path('game'), 'content': 'Scores', 'class': 'mb-5'} %}
-        </div>
+        {% include 'default/components/button.html.twig' with {'href': path('login'), 'content': 'Se connecter'} %}
+        {% include 'default/components/button.html.twig' with {'href': path('register'), 'content': "S'enregistrer"} %}
+        {% include 'default/components/button.html.twig' with {'href': path('game'), 'content': 'Jouer sans inscription'} %}
+        {% include 'default/components/button.html.twig' with {'href': path('game'), 'content': 'Scores', 'class': 'mb-5'} %}
     </div>
 {% endblock %}
 

@@ -5,64 +5,65 @@ $(function() {
         return check;
     };
 
-    const BUTTONS_SELECTOR = '.gameboy-screen-menu .gameboy-buttons-selectable .gameboy-screen-button';
+    const GAMEBOY_CONTENT_SELECTOR = '.gameboy-content';
+    const MENU_SELECTOR = '.gameboy-screen-menu';
+
+    const getNumberSelectable = () => $(MENU_SELECTOR).children('.selectable').length;
+
+    const getFocused = () => $(`${MENU_SELECTOR} .selectable.focus`).first();
 
     const scrollToFocus = () => {
-        $('.gameboy-content').animate({
-            scrollTop: getButtonFocused().offset().top - 200
+        $(GAMEBOY_CONTENT_SELECTOR).animate({
+            scrollTop: getFocused().offset().top - 200
         }, 1000);
     };
 
     const focusFirst = () => {
-        const firstButton = $(BUTTONS_SELECTOR).first();
-        firstButton.addClass('focus');
+        const firstSelectable = $(MENU_SELECTOR).children('.selectable').first();
+        firstSelectable.addClass('focus');
         scrollToFocus();
     };
-
-    const getButtonsNumber = () => $(BUTTONS_SELECTOR).length;
-
-    const getButtonFocused = () => $(`${BUTTONS_SELECTOR}.focus`).first();
 
     if (isMobile()) {
         focusFirst();
     }
 
     const focusPrev = () => {
-        const currentFocused = getButtonFocused();
+        const currentFocused = getFocused();
         if (!currentFocused.length) {
             focusFirst();
         } else {
-            const index = $(BUTTONS_SELECTOR).index(currentFocused);
+            const index = $(MENU_SELECTOR).children('.selectable').index(currentFocused);
             if (index <= 0) {
                 currentFocused.removeClass('focus');
-                $(BUTTONS_SELECTOR).eq(getButtonsNumber() - 1).addClass('focus');
+                $(MENU_SELECTOR).children('.selectable').eq(getNumberSelectable() - 1).addClass('focus');
             } else {
                 currentFocused.removeClass('focus');
-                $(BUTTONS_SELECTOR).eq(index - 1).addClass('focus');
+                $(MENU_SELECTOR).children('.selectable').eq(index - 1).addClass('focus');
             }
             scrollToFocus();
         }
     };
 
     const focusNext = () => {
-        const currentFocused = getButtonFocused();
+        const currentFocused = getFocused();
         if (!currentFocused) {
             focusFirst();
         } else {
-            const index = $(BUTTONS_SELECTOR).index(currentFocused);
-            if (index >= getButtonsNumber() - 1) {
+            const index = $(MENU_SELECTOR).children('.selectable').index(currentFocused);
+            if (index >= getNumberSelectable() - 1) {
                 currentFocused.removeClass('focus');
-                $(BUTTONS_SELECTOR).eq(0).addClass('focus');
+                $(MENU_SELECTOR).children('.selectable').eq(0).addClass('focus');
             } else {
                 currentFocused.removeClass('focus');
-                $(BUTTONS_SELECTOR).eq(index + 1).addClass('focus');
+                $(MENU_SELECTOR).children('.selectable').eq(index + 1).addClass('focus');
             }
             scrollToFocus();
         }
     };
 
     const select = () => {
-        const currentFocused = getButtonFocused();
+        const currentFocused = getFocused();
         var href;
         if (!currentFocused) {
             focusFirst();

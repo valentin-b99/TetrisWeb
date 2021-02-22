@@ -225,13 +225,10 @@ body {
 }
 
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-menu {
-    max-width: 70%;
-}
-
-.gameboy .gameboy-screen .gameboy-screen-container .gameboy-buttons-selectable {
     display: flex;
     flex-direction: column;
     align-items: center;
+    max-width: 70%;
 }
 
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-button {
