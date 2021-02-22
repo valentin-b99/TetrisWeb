@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello World!{% endblock %}
+{% block title %}Accueil ({% if userConnected is not null %}{{ userConnected.username }}{% endif %}){% endblock %}
 
 {% block javascripts %}
     <script src="{{ asset('js/menu.js') }}"></script>
@@ -10,10 +10,14 @@
     {% include 'default/components/logo.html.twig' %}
 
     <div class="gameboy-screen-menu">
-        {% include 'default/components/button.html.twig' with {'href': path('login'), 'content': 'Se connecter'} %}
-        {% include 'default/components/button.html.twig' with {'href': path('register'), 'content': "S'enregistrer"} %}
-        {% include 'default/components/button.html.twig' with {'href': path('game'), 'content': 'Jouer sans inscription'} %}
-        {% include 'default/components/button.html.twig' with {'href': path('game'), 'content': 'Scores', 'class': 'mb-5'} %}
+        {% if userConnected is not null %}
+
+        {% else %}
+            {% include 'default/components/button.html.twig' with {'href': path('login'), 'content': 'Se connecter'} %}
+            {% include 'default/components/button.html.twig' with {'href': path('register'), 'content': "S'enregistrer"} %}
+            {% include 'default/components/button.html.twig' with {'href': path('game'), 'content': 'Jouer sans inscription'} %}
+            {% include 'default/components/button.html.twig' with {'href': path('scores'), 'content': 'Scores', 'class': 'mb-5'} %}
+        {% endif %}
     </div>
 {% endblock %}
 

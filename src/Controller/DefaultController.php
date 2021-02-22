@@ -76,7 +76,9 @@ class DefaultController extends MyAbstractController
      */
     public function index(): Response
     {
-        return $this->render('default/index.html.twig');
+        return $this->render('default/index.html.twig', [
+            'userConnected' => $this->getUser()
+        ]);
     }
 
     /**
@@ -95,7 +97,7 @@ class DefaultController extends MyAbstractController
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         //Check if user is already logged in
-        if ($this->isGranted('IS_AUTHENTICATED_FULLY') || ($user = $this->getUser()) !== null)
+        if ($this->isGranted('IS_AUTHENTICATED_FULLY') || $this->getUser() !== null)
             return $this->redirectToRoute('index');
 
         // Get the login error if there is one

@@ -1,0 +1,14 @@
+<div class="gameboy-screen-input selectable mb-3 {% if class is defined %}{{ class }}{% endif %}">
+    <label for="{{ name }}">{{ label }}</label>
+    <div class="d-flex align-items-center" style="overflow: hidden;">
+        <span class="prompt-before">></span>
+        <input
+            type="{{ type }}"
+            name="{{ name }}"
+            id="{{ name }}"
+            value="{% if value is defined %}{{ value }}{% endif %}"
+            {% if otherParams is defined %}{{ otherParams }}{% endif %}
+        >
+        <span class="prompt-after">_</span>
+    </div>
+</div>

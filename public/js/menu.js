@@ -7,20 +7,28 @@ $(function() {
 
     const GAMEBOY_CONTENT_SELECTOR = '.gameboy-content';
     const MENU_SELECTOR = '.gameboy-screen-menu';
+    const INPUT_SELECTOR = '.gameboy-screen-input input';
 
     const getNumberSelectable = () => $(MENU_SELECTOR).children('.selectable').length;
 
     const getFocused = () => $(`${MENU_SELECTOR} .selectable.focus`).first();
 
     const scrollToFocus = () => {
-        $(GAMEBOY_CONTENT_SELECTOR).animate({
-            scrollTop: getFocused().offset().top - 200
-        }, 1000);
+        const currentFocused = getFocused();
+        if (currentFocused.length) {
+            $(GAMEBOY_CONTENT_SELECTOR).animate({
+                scrollTop: currentFocused.offset().top - 200
+            }, 1000);
+        }
     };
 
     const focusFirst = () => {
         const firstSelectable = $(MENU_SELECTOR).children('.selectable').first();
         firstSelectable.addClass('focus');
+        const newFocused = getFocused();
+        if (newFocused.children('input').length) {
+            newFocused.children('input').focus();
+        }
         scrollToFocus();
     };
 
@@ -41,6 +49,10 @@ $(function() {
                 currentFocused.removeClass('focus');
                 $(MENU_SELECTOR).children('.selectable').eq(index - 1).addClass('focus');
             }
+            const newFocused = getFocused();
+            if (newFocused.children('input').length) {
+                newFocused.children('input').focus();
+            }
             scrollToFocus();
         }
     };
@@ -58,6 +70,10 @@ $(function() {
                 currentFocused.removeClass('focus');
                 $(MENU_SELECTOR).children('.selectable').eq(index + 1).addClass('focus');
             }
+            const newFocused = getFocused();
+            if (newFocused.children('input').length) {
+                newFocused.children('input').focus();
+            }
             scrollToFocus();
         }
     };
@@ -69,6 +85,8 @@ $(function() {
             focusFirst();
         } else if (href = currentFocused.attr('href')) {
             window.location.href = href;
+        } else {
+            currentFocused.click();
         }
     };
 
@@ -88,4 +106,31 @@ $(function() {
     $('#gameboy-button-double-down').click(select);
     $('#gameboy-button-rotate').click(back);
     $('#gameboy-button-menu').click(menu);
+
+    const updateCaret = elem => {
+        const position = elem.caret('position');
+        elem.parent().children('.prompt-after').css('left', position.left + 'px');
+    };
+
+    $(INPUT_SELECTOR).bind("keydown keypress mousemove", function() {
+        const elem = $(this);
+        updateCaret(elem);
+        setTimeout(() => updateCaret(elem), 100);
+    });
+
+    $('.selectable').focus(function () {
+        $(MENU_SELECTOR).children('.selectable').removeClass('focus');
+        $(this).addClass('focus');
+        if ($(this).children('input').length) {
+            $(this).children('input').focus();
+        }
+    });
+
+    $('input').focus(function() {
+        const elemSelectable = $(this).closest('.gameboy-screen-input.selectable');
+        if (elemSelectable.length) {
+            $(MENU_SELECTOR).children('.selectable').removeClass('focus');
+            elemSelectable.addClass('focus');
+        }
+    });
 });

@@ -229,6 +229,7 @@ body {
     flex-direction: column;
     align-items: center;
     max-width: 70%;
+    margin: auto;
 }
 
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-button {
@@ -247,6 +248,8 @@ body {
     transition-duration: 300ms;
     width: 100%;
     transform: translateY(0px);
+    outline: none;
+    border: none;
 }
 
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-button:hover,
@@ -255,7 +258,72 @@ body {
     background: #F87442;
     box-shadow: 0px 2px 0px #bd3c0b;
     transform: translateY(2px);
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input {
+    background: #D75C2D;
+    box-shadow: 0px 4px 0px #bd3c0b;
+    border-radius: 4px;
+    padding: 0 6px;
+    height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    text-align: left;
+    color: #fff;
+    text-decoration: none;
+    transition-duration: 300ms;
+    width: 100%;
+    transform: translateY(0px);
     outline: none;
+    border: none;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input label {
+    font-size: 10px;
+    line-height: 10px;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input input {
+    background: no-repeat;
+    border: none;
+    outline: none;
+    color: #fff;
+    caret-color: transparent;
+    font-size: 15px;
+    width: 100%;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input .prompt-before {
+    font-size: 15px;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input .prompt-after {
+    position: absolute;
+    bottom: 6px;
+    left: 2px;
+    margin-left: 21px;
+    animation: blinker 1s linear infinite;
+    font-size: 15px;
+}
+
+@keyframes blinker {
+    50% { opacity: 0.0; }
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input:not(.focus) input ~ .prompt-after {
+    display: none;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input:hover,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input:focus,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input.focus{
+    background: #F87442;
+    box-shadow: 0px 2px 0px #bd3c0b;
+    transform: translateY(2px);
 }
 
 
