@@ -2,7 +2,11 @@
 
 namespace App\Controller;
 
+use App\Entity\Score;
 use App\MyTools;
+use App\Repository\ScoreRepository;
+use App\Repository\UserRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,6 +30,45 @@ use App\Security\LoginFormAuthenticator;
 
 class DefaultController extends MyAbstractController
 {
+    /** @var EntityManagerInterface $em */
+    private $em;
+
+    /** @var UserRepository $userRepository */
+    private $userRepository;
+
+    /** @var ScoreRepository $scoreRepository */
+    private $scoreRepository;
+
+    /** @var GuardAuthenticatorHandler $guard */
+    private $guard;
+
+    /** @var LoginFormAuthenticator $loginFormAuth */
+    private $loginFormAuth;
+
+    /** @var UserPasswordEncoderInterface $passwordEncoder */
+    private $passwordEncoder;
+
+    /**
+     * DefaultController constructor.
+     * @param EntityManagerInterface $em
+     * @param GuardAuthenticatorHandler $guard
+     * @param LoginFormAuthenticator $loginFormAuth
+     * @param UserPasswordEncoderInterface $passwordEncoder
+     */
+    public function __construct(EntityManagerInterface $em,
+                                GuardAuthenticatorHandler $guard,
+                                LoginFormAuthenticator $loginFormAuth,
+                                UserPasswordEncoderInterface $passwordEncoder)
+    {
+        parent::__construct();
+        $this->em = $em;
+        $this->userRepository = $em->getRepository(User::class);
+        $this->scoreRepository = $em->getRepository(Score::class);
+        $this->guard = $guard;
+        $this->loginFormAuth = $loginFormAuth;
+        $this->passwordEncoder = $passwordEncoder;
+    }
+
     /**
      * @Route("/", name="index")
      */
@@ -76,12 +119,9 @@ class DefaultController extends MyAbstractController
     /**
      * @Route("/register", name="register")
      * @param Request $request
-     * @param UserPasswordEncoderInterface $passwordEncoder
-     * @param LoginFormAuthenticator $login
-     * @param GuardAuthenticatorHandler $guard
      * @return Response
      */
-    public function register(Request $request, UserPasswordEncoderInterface $passwordEncoder, LoginFormAuthenticator $login, GuardAuthenticatorHandler $guard): Response
+    public function register(Request $request): Response
     {
         //Check if user is already logged in
         if ($this->isGranted('IS_AUTHENTICATED_FULLY') || ($user = $this->getUser()) !== null)
@@ -97,19 +137,31 @@ class DefaultController extends MyAbstractController
             /** @var User $new_user */
             $new_user = $form->getData();
 
-            $new_user->setPassword($passwordEncoder->encodePassword(
+            $new_user->setPassword($this->passwordEncoder->encodePassword(
                 $new_user,
                 $new_user->getPassword()
             ));
 
-            $entityManager->persist($new_user);
-            $entityManager->flush();
+            $error = null;
+            try {
+                $this->userRepository->checkUniqueFields($new_user);
+                $entityManager->persist($new_user);
+                $entityManager->flush();
+            } catch (\Exception $e) {
+                $error = $e->getMessage();
 
-            return $guard->authenticateUserAndHandleSuccess($new_user, $request, $login, 'index');
+                return $this->render('default/register.html.twig', array(
+                    'form' => $form->createView(),
+                    'error' => "Error: " . $error
+                ));
+            }
+
+            return $this->guard->authenticateUserAndHandleSuccess($new_user, $request, $this->loginFormAuth, 'index');
         }
 
         return $this->render('default/register.html.twig', array(
-            'form' => $form->createView()
+            'form' => $form->createView(),
+            'error' => null
         ));
     }
 
@@ -128,10 +180,15 @@ class DefaultController extends MyAbstractController
      * @Route("/{username}/scores", name="user_scores", methods={"GET","POST"})
      * @param string $username
      * @param Request $request
+     * @param EntityManagerInterface $em
      * @return Response
      */
     public function user_scores(string $username, Request $request)
     {
+        /** @var User $user */
+        $user = $this->userRepository->findOneByUsername($username);
+        if (!$user)
+            return new Response("Cannot find User.", 404);
         //@TODO
         return MyTools::createJsonResponseObject(true, "Username: $username.");
     }

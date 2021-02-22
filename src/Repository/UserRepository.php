@@ -62,6 +62,31 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         ;
     }
 
+    /**
+     * @param User $user
+     * @throws \Doctrine\ORM\NonUniqueResultException
+     */
+    public function checkUniqueFields(User $user)
+    {
+        $result = $this->createQueryBuilder('u')
+            ->orWhere('u.username = :usr')
+            ->orWhere('u.email = :mail')
+            ->setParameter('usr', $user->getUsername())
+            ->setParameter('mail', $user->getEmail())
+            ->getQuery()
+            ->getOneOrNullResult();
+        if ($result === null)
+            return;
+
+        $message = "An user already exists with this ";
+        if ($user->getEmail() === $result->getEmail())
+            $message .= "Email";
+        else
+            $message .= "Username";
+        $message .= ".";
+        throw new \Exception($message);
+    }
+
     // /**
     //  * @return User[] Returns an array of User objects
     //  */

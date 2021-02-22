@@ -3,5 +3,8 @@
 {% block title %}Register{% endblock %}
 {% block body %}
     <h1>Please register:</h1>
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
     {{ form(form) }}
 {% endblock body %}
