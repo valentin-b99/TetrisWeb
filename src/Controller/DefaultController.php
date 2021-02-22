@@ -6,7 +6,9 @@ use App\Entity\Score;
 use App\MyTools;
 use App\Repository\ScoreRepository;
 use App\Repository\UserRepository;
+use Doctrine\DBAL\Types\IntegerType;
 use Doctrine\ORM\EntityManagerInterface;
+use phpDocumentor\Reflection\Types\Integer;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -166,6 +168,7 @@ class DefaultController extends MyAbstractController
     }
 
     /**
+     * All scores
      * @Route("/scores", name="scores", methods={"GET"})
      * @param Request $request
      * @return Response
@@ -177,20 +180,56 @@ class DefaultController extends MyAbstractController
     }
 
     /**
+     * Get and Add Scores for one User
      * @Route("/{username}/scores", name="user_scores", methods={"GET","POST"})
      * @param string $username
      * @param Request $request
-     * @param EntityManagerInterface $em
      * @return Response
      */
     public function user_scores(string $username, Request $request)
     {
-        /** @var User $user */
-        $user = $this->userRepository->findOneByUsername($username);
-        if (!$user)
-            return new Response("Cannot find User.", 404);
-        //@TODO
-        return MyTools::createJsonResponseObject(true, "Username: $username.");
+        if ($request->isMethod("GET")) {
+            /** @var User $user */
+            $user = $this->userRepository->findOneByUsername($username);
+            if (!$user)
+                return new Response("Cannot find User.", 404);
+            $context = array(
+                'firstname' => $user->getFirstname(),
+                'lastname' => $user->getLastname(),
+                'scores' => $user->getScores()
+            );
+            return MyTools::createJsonResponseObject(true, "Username: $username.", $context);
+        }
+
+    }
+
+    /**
+     * Create a ScoreForm
+     * @param Score $score
+     * @return FormInterface
+     */
+    private function createScoreForm(Score $score): FormInterface
+    {
+        return $this->createFormBuilder($score)
+            ->add('user_id', IntegerType::class, array(
+                'required' => true,
+                'label' => "User ID: ",
+                'constraints' => array(new NotBlank())
+            ))
+            ->add('score', IntegerType::class, array(
+                'required' => true,
+                'label' => "Score: ",
+                'constraints' => array(new NotBlank())
+            ))
+            ->add('level', IntegerType::class, array(
+                'required' => true,
+                'label' => "Level: ",
+                'constraints' => array(new NotBlank())
+            ))
+            ->add('save', SubmitType::class, array(
+                'label' => 'Save'
+            ))
+            ->getForm();
     }
 
     /**
