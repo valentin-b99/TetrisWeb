@@ -1,0 +1,12 @@
+{% if href is defined %}
+    <a href="{{ href }}" class="gameboy-screen-button mb-3 {% if class is defined %}{{ class }}{% endif %}">
+        {{ content }}
+    </a>
+{% else %}
+    {% if type is not defined %}
+        {% set type = 'button' %}
+    {% endif %}
+    <button type="{{ type }}" class="gameboy-screen-button mb-3 {% if class is defined %}{{ class }}{% endif %}">
+        {{ content }}
+    </button>
+{% endif %}
