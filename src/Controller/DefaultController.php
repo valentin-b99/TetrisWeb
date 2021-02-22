@@ -188,11 +188,17 @@ class DefaultController extends MyAbstractController
      */
     public function user_scores(string $username, Request $request)
     {
+        //Check if an user is logged in
+        /** @var User $user_logged */
+        if ($this->isGranted('IS_AUTHENTICATED_FULLY') || ($user_logged = $this->getUser()) !== null)
+            return $this->redirectToRoute('index');
+
+        /** @var User $user */
+        $user = $this->userRepository->findOneByUsername($username);
+        if (!$user)
+            return new Response("Cannot find User.", 404);
+
         if ($request->isMethod("GET")) {
-            /** @var User $user */
-            $user = $this->userRepository->findOneByUsername($username);
-            if (!$user)
-                return new Response("Cannot find User.", 404);
             $context = array(
                 'firstname' => $user->getFirstname(),
                 'lastname' => $user->getLastname(),
@@ -201,6 +207,36 @@ class DefaultController extends MyAbstractController
             return MyTools::createJsonResponseObject(true, "Username: $username.", $context);
         }
 
+        //Checking if ID's match
+        if ($user->getId() !== $user_logged->getId())
+            return new Response("You are not allowed to add a Score for another user.", 405);
+
+        $score = new Score();
+        $form = $this->createScoreForm($score);
+        $form->handleRequest($request);
+        $error = null;
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager = $this->getDoctrine()->getManager();
+
+            /** @var Score $new_score */
+            $new_score = $form->getData();
+            $new_score->setUserId($user_logged);
+
+            try {
+                $entityManager->persist($new_score);
+                $entityManager->flush();
+            } catch (\Exception $e) {
+                $error = $e->getMessage();
+            }
+
+            return new Response("Score added. TMP<br /> Error: $error");
+        }
+        /*return $this->render('default/scores.html.twig', array(
+            'form' => $form->createView(),
+            'error' => "Error: " . $error
+        ));*/
+        return new Response("Add a score here. TMP");
     }
 
     /**
@@ -211,11 +247,6 @@ class DefaultController extends MyAbstractController
     private function createScoreForm(Score $score): FormInterface
     {
         return $this->createFormBuilder($score)
-            ->add('user_id', IntegerType::class, array(
-                'required' => true,
-                'label' => "User ID: ",
-                'constraints' => array(new NotBlank())
-            ))
             ->add('score', IntegerType::class, array(
                 'required' => true,
                 'label' => "Score: ",
