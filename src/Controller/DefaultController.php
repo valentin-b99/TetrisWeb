@@ -114,6 +114,29 @@ class DefaultController extends MyAbstractController
     }
 
     /**
+     * @Route("/scores", name="scores", methods={"GET"})
+     * @param Request $request
+     * @return Response
+     */
+    public function scores(Request $request)
+    {
+        //@TODO
+        return MyTools::createJsonResponseObject(true, "TEST");
+    }
+
+    /**
+     * @Route("/{username}/scores", name="user_scores", methods={"GET","POST"})
+     * @param string $username
+     * @param Request $request
+     * @return Response
+     */
+    public function user_scores(string $username, Request $request)
+    {
+        //@TODO
+        return MyTools::createJsonResponseObject(true, "Username: $username.");
+    }
+
+    /**
      * Create an UserForm
      * @param User $user
      * @return FormInterface
