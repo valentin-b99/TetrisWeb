@@ -11,7 +11,11 @@
 
     <div class="gameboy-screen-menu">
         {% if userConnected is not null %}
-
+            {% include 'default/components/button.html.twig' with {'href': path('game'), 'content': 'Jouer'} %}
+            {% include 'default/components/button.html.twig' with {'href': path('user_scores', {'username': userConnected.username}), 'content': "Mes scores"} %}
+            {% include 'default/components/button.html.twig' with {'href': path('scores'), 'content': 'Tous les scores'} %}
+            {% include 'default/components/button.html.twig' with {'href': path('user', {'username': userConnected.username}), 'content': 'Mon profil'} %}
+            {% include 'default/components/button.html.twig' with {'href': path('logout'), 'content': 'Me deconnecter', 'class': 'mb-5'} %}
         {% else %}
             {% include 'default/components/button.html.twig' with {'href': path('login'), 'content': 'Se connecter'} %}
             {% include 'default/components/button.html.twig' with {'href': path('register'), 'content': "S'enregistrer"} %}

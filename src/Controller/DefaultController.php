@@ -182,6 +182,18 @@ class DefaultController extends MyAbstractController
     }
 
     /**
+     * Get User
+     * @Route("/{username}", name="user", methods={"GET","POST"})
+     * @param string $username
+     * @param Request $request
+     * @return Response
+     */
+    public function user(string $username, Request $request)
+    {
+        return new Response("TODO");
+    }
+
+    /**
      * Get and Add Scores for one User
      * @Route("/{username}/scores", name="user_scores", methods={"GET","POST"})
      * @param string $username
