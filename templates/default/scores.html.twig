@@ -8,6 +8,6 @@
     {% endif %}
 
     {% for key, score in scores %}
-        <p>{{ key + 1 }}. {{ score.user.username }}: {{ score.score }}</p>
+        <p>{{ key + 1 }}. {{ score.username }}: {{ score.score }}</p>
     {% endfor %}
 {% endblock body %}

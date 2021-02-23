@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Score;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use function Doctrine\ORM\QueryBuilder;
 
 /**
  * @method Score|null find($id, $lockMode = null, $lockVersion = null)
@@ -25,13 +26,34 @@ class ScoreRepository extends ServiceEntityRepository
      */
     public function getBestScores($maxResults = 20)
     {
-        return $this->createQueryBuilder('s')
-            ->select('s.*, MAX(s.score) as max_score')
-            ->groupBy('s.user')
+        /*$one = array('s.score', 's.user');
+        $query = $this->createQueryBuilder('s');
+        $query->where(
+                $query->expr()->in(
+                    ':one',
+                    $this->createQueryBuilder('ms')
+                        ->select('MAX(ms.score), ms.user')
+                        ->groupBy('ms.user')
+                        ->getDQL()
+                )
+            )
             ->orderBy('s.score', 'DESC')
+            ->setParameter('one', $one)
             ->setMaxResults($maxResults)
             ->getQuery()
-            ->getResult();
+            ->getResult();*/
+        $sql = "SELECT *
+                FROM score as s
+                INNER JOIN user as u ON s.user_id = u.id
+                WHERE (s.score, s.user_id) in (
+                    SELECT MAX(ms.score), ms.user_id 
+                    FROM score as ms
+                    GROUP BY ms.user_id 
+                )
+                ORDER BY s.score DESC;";
+         $stmt = $this->getEntityManager()->getConnection()->prepare($sql);
+         $stmt->execute();
+         return $stmt->fetchAll();
     }
 
     // /**
