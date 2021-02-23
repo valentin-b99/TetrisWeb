@@ -177,8 +177,20 @@ class DefaultController extends MyAbstractController
      */
     public function scores(Request $request)
     {
-        //@TODO
-        return MyTools::createJsonResponseObject(true, "TEST");
+        $maxScoresRes = 20;
+        $scores = array();
+        $error = null;
+
+        try {
+            $scores = $this->scoreRepository->getBestScores($maxScoresRes);
+        } catch (\Exception $e) {
+            $error = $e->getMessage();
+        }
+        return $this->render('default/scores.html.twig', array(
+            'scores' => $scores,
+            'maxResults' => 20,
+            'error' => $error
+        ));
     }
 
     /**

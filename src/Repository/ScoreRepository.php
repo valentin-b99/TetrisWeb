@@ -19,6 +19,19 @@ class ScoreRepository extends ServiceEntityRepository
         parent::__construct($registry, Score::class);
     }
 
+    /**
+     * @param int $maxResults
+     * @return Score[]|null
+     */
+    public function getBestScores($maxResults = 20)
+    {
+        return $this->createQueryBuilder('s')
+            ->orderBy('s.score', 'DESC')
+            ->setMaxResults($maxResults)
+            ->getQuery()
+            ->getResult();
+    }
+
     // /**
     //  * @return Score[] Returns an array of Score objects
     //  */
