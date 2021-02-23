@@ -91,7 +91,7 @@ $(function() {
 
     const back = () => {
         if (typeof backPage !== 'undefined') {
-            window.location.href = backPage;
+            window.history.back();
         }
     };
 
