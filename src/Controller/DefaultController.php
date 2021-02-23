@@ -392,9 +392,8 @@ class DefaultController extends MyAbstractController
         $form->handleRequest($request);
 
         $context = array(
-            'firstname' => $user->getFirstname(),
-            'lastname' => $user->getLastname(),
-            'username' => $username,
+            'userLogged' => $this->getUser(),
+            'user' => $user,
             'scores' => $user->getScores(),
             'error' => null
         );

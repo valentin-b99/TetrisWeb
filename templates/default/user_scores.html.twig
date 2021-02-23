@@ -1,14 +1,70 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}User Scores{% endblock %}
+{% block title %}
+    {% if userLogged and userLogged.username == user.username %}
+        Mes scores ({{ user.username }})
+    {% else %}
+        Scores de {{ user.username }}
+    {% endif %}
+{% endblock %}
+
+{% block stylesheets %}
+    <link href="//cdn.datatables.net/1.10.23/css/jquery.dataTables.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        var backPage = true;
+    </script>
+    <script src="{{ asset('js/menu.js') }}"></script>
+
+    <script src="//cdn.datatables.net/1.10.23/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready( function () {
+            $('#table-scores').DataTable({
+                paging: false,
+                searching: false,
+                info: false,
+            });
+        });
+    </script>
+{% endblock %}
+
 {% block body %}
-    <h4>{{ firstname }} {{ lastname }} - {{ username }}</h4>
-    {% if error %}
-        <div class="alert alert-danger">{{ error }}</div>
+    {% include 'default/components/logo.html.twig' %}
+
+    {% if userLogged and userLogged.username == user.username %}
+        {% include 'default/components/title.html.twig' with {'content': "Mes scores"} %}
+    {% else %}
+        {% include 'default/components/title.html.twig' with {'content': "Scores de " ~ user.username } %}
     {% endif %}
 
-    {% for key, score in scores %}
-        <p>{{ key }}. Score: {{ score.score }}, Level: {{ score.level }}</p>
-    {% endfor %}
-    {{ form(form) }}
+    {% if error %}
+        <div class="input-error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <table id="table-scores" class="display" style="width:100%">
+        <thead>
+            <tr>
+                <th>Score</th>
+                <th>Niveau</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, score in scores %}
+                <tr>
+                    <td>{{ score.score }}</td>
+                    <td>{{ score.level }}</td>
+                    <td>{{ score.createdAt | date("m/d/Y H:i") }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 {% endblock body %}
+
+{% block screenFooter %}
+    {% include 'default/components/footer.html.twig' with {'move': true, 'back': true} %}
+{% endblock %}
