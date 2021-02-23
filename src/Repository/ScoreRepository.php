@@ -26,6 +26,8 @@ class ScoreRepository extends ServiceEntityRepository
     public function getBestScores($maxResults = 20)
     {
         return $this->createQueryBuilder('s')
+            ->select('s.*, MAX(s.score) as max_score')
+            ->groupBy('s.user')
             ->orderBy('s.score', 'DESC')
             ->setMaxResults($maxResults)
             ->getQuery()
