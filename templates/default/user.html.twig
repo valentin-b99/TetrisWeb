@@ -24,7 +24,9 @@
         {{ form_start(form) }}
             <div class="gameboy-screen-menu">
                 {% if error %}
-                    <div class="alert alert-danger">{{ error }}</div>
+                    <div class="input-error">
+                        {{ error }}
+                    </div>
                 {% endif %}
                 {{ form_errors(form) }}
 
