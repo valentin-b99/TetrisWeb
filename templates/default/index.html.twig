@@ -9,6 +9,12 @@
 {% block body %}
     {% include 'default/components/logo.html.twig' %}
 
+    {% if userConnected is not null %}
+        {% include 'default/components/title.html.twig' with {'content': 'Bienvenue ' ~ userConnected.username ~ '&nbsp;!', 'raw': true} %}
+    {% else %}
+        {% include 'default/components/title.html.twig' with {'content': 'Bienvenue !'} %}
+    {% endif %}
+
     <div class="gameboy-screen-menu">
         {% if userConnected is not null %}
             {% include 'default/components/button.html.twig' with {'href': path('game'), 'content': 'Jouer'} %}
