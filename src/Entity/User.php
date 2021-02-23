@@ -57,6 +57,7 @@ class User implements UserInterface
 
     /**
      * @ORM\OneToMany(targetEntity=Score::class, mappedBy="user", orphanRemoval=true)
+     * @ORM\OrderBy({"score" = "DESC"})
      */
     private $scores;
 
