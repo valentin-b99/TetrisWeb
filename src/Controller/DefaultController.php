@@ -288,17 +288,44 @@ class DefaultController extends MyAbstractController
             ->add('firstname', TextType::class, array(
                 'required' => true,
                 'label' => "Prenom",
-                'attr'=>['autocomplete' => 'off']
+                'attr'=>['autocomplete' => 'off'],
+                'constraints' => array(
+                    new NotBlank([
+                        'message' => 'Veuillez entrer un prénom.',
+                    ]),
+                    new Length([
+                        'maxMessage' => 'Votre prénom ne doit pas faire plus de {{ limit }} charactères.',
+                        'max' => 20,
+                    ]),
+                )
             ))
             ->add('lastname', TextType::class, array(
                 'required' => true,
                 'label' => "Nom",
-                'attr'=>['autocomplete' => 'off']
+                'attr'=>['autocomplete' => 'off'],
+                'constraints' => array(
+                    new NotBlank([
+                        'message' => 'Veuillez entrer un nom.',
+                    ]),
+                    new Length([
+                        'maxMessage' => 'Votre nom ne doit pas faire plus de {{ limit }} charactères.',
+                        'max' => 20,
+                    ]),
+                )
             ))
             ->add('username', TextType::class, array(
                 'required' => true,
                 'label' => "Pseudo",
-                'attr'=>['autocomplete' => 'off']
+                'attr'=>['autocomplete' => 'off'],
+                'constraints' => array(
+                    new NotBlank([
+                        'message' => 'Veuillez entrer un pseudo.',
+                    ]),
+                    new Length([
+                        'maxMessage' => 'Votre pseudo ne doit pas faire plus de {{ limit }} charactères.',
+                        'max' => 20,
+                    ]),
+                )
             ))
             ->add('email', TextType::class, array(
                 'required' => true,
@@ -316,8 +343,8 @@ class DefaultController extends MyAbstractController
                     new Length([
                         'min' => 6,
                         'minMessage' => 'Votre mot de passe ne doit pas faire moins de {{ limit }} charactères.',
-                        // max length allowed by Symfony for security reasons
-                        'max' => 4096,
+                        'max' => 42,
+                        'maxMessage' => 'Votre mot de passe ne doit pas faire plus de {{ limit }} charactères.',
                     ]),
                 ),
             ))
