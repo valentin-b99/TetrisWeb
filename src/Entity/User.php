@@ -189,7 +189,7 @@ class User implements UserInterface
     {
         if (!$this->scores->contains($score)) {
             $this->scores[] = $score;
-            $score->setUserId($this);
+            $score->setUser($this);
         }
 
         return $this;
@@ -199,8 +199,8 @@ class User implements UserInterface
     {
         if ($this->scores->removeElement($score)) {
             // set the owning side to null (unless already changed)
-            if ($score->getUserId() === $this) {
-                $score->setUserId(null);
+            if ($score->getUser() === $this) {
+                $score->setUser(null);
             }
         }
 

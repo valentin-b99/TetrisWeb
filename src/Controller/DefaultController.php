@@ -6,10 +6,9 @@ use App\Entity\Score;
 use App\MyTools;
 use App\Repository\ScoreRepository;
 use App\Repository\UserRepository;
-use Doctrine\DBAL\Types\IntegerType;
 use Doctrine\ORM\EntityManagerInterface;
-use phpDocumentor\Reflection\Types\Integer;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -202,11 +201,6 @@ class DefaultController extends MyAbstractController
      */
     public function user_scores(string $username, Request $request)
     {
-        //Check if an user is logged in
-        /** @var User $user_logged */
-        if ($this->isGranted('IS_AUTHENTICATED_FULLY') || ($user_logged = $this->getUser()) !== null)
-            return $this->redirectToRoute('index');
-
         /** @var User $user */
         $user = $this->userRepository->findOneByUsername($username);
         if (!$user)
@@ -221,6 +215,11 @@ class DefaultController extends MyAbstractController
             return MyTools::createJsonResponseObject(true, "Username: $username.", $context);
         }
 
+        //Check if an user is logged in
+        /** @var User $user_logged */
+        if (!$this->isGranted('IS_AUTHENTICATED_FULLY') || ($user_logged = $this->getUser()) === null)
+            return $this->redirectToRoute('index');
+
         //Checking if ID's match
         if ($user->getId() !== $user_logged->getId())
             return new Response("You are not allowed to add a Score for another user.", 405);
@@ -228,29 +227,24 @@ class DefaultController extends MyAbstractController
         $score = new Score();
         $form = $this->createScoreForm($score);
         $form->handleRequest($request);
-        $error = null;
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager = $this->getDoctrine()->getManager();
 
             /** @var Score $new_score */
             $new_score = $form->getData();
-            $new_score->setUserId($user_logged);
+            $new_score->setUser($user_logged);
+            $new_score->setCreatedAt(new \DateTime());
 
             try {
                 $entityManager->persist($new_score);
                 $entityManager->flush();
             } catch (\Exception $e) {
-                $error = $e->getMessage();
+                return MyTools::createJsonResponseObject(false, "Error: " . $e->getMessage());
             }
-
-            return new Response("Score added. TMP<br /> Error: $error");
+            return MyTools::createJsonResponseObject(true, "Score successfully saved!");
         }
-        /*return $this->render('default/scores.html.twig', array(
-            'form' => $form->createView(),
-            'error' => "Error: " . $error
-        ));*/
-        return new Response("Add a score here. TMP");
+        return MyTools::createJsonResponseObject(false, "Please fill the form.");
     }
 
     /**
