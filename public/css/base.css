@@ -295,6 +295,7 @@ body {
     caret-color: transparent;
     font-size: 15px;
     width: 100%;
+    padding-right: 10px;
 }
 
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input .prompt-before {
@@ -314,7 +315,8 @@ body {
     50% { opacity: 0.0; }
 }
 
-.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input:not(.focus) input ~ .prompt-after {
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input:not(.focus) input ~ .prompt-after,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-input input:not(:focus) ~ .prompt-after{
     display: none;
 }
 

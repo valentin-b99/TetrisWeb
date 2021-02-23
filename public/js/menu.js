@@ -25,9 +25,8 @@ $(function() {
     const focusFirst = () => {
         const firstSelectable = $(MENU_SELECTOR).children('.selectable').first();
         firstSelectable.addClass('focus');
-        const newFocused = getFocused();
-        if (newFocused.children('input').length) {
-            newFocused.children('input').focus();
+        if (firstSelectable.find('input').length) {
+            firstSelectable.find('input').focus();
         }
         scrollToFocus();
     };
@@ -50,8 +49,8 @@ $(function() {
                 $(MENU_SELECTOR).children('.selectable').eq(index - 1).addClass('focus');
             }
             const newFocused = getFocused();
-            if (newFocused.children('input').length) {
-                newFocused.children('input').focus();
+            if (newFocused.find('input').length) {
+                newFocused.find('input').focus();
             }
             scrollToFocus();
         }
@@ -71,8 +70,8 @@ $(function() {
                 $(MENU_SELECTOR).children('.selectable').eq(index + 1).addClass('focus');
             }
             const newFocused = getFocused();
-            if (newFocused.children('input').length) {
-                newFocused.children('input').focus();
+            if (newFocused.find('input').length) {
+                newFocused.find('input').focus();
             }
             scrollToFocus();
         }
@@ -109,7 +108,7 @@ $(function() {
 
     const updateCaret = elem => {
         const position = elem.caret('position');
-        elem.parent().children('.prompt-after').css('left', position.left + 'px');
+        elem.parent().children('.prompt-after').css('left', (position.left - elem.scrollLeft()) + 'px');
     };
 
     $(INPUT_SELECTOR).bind("keydown keypress mousemove", function() {
@@ -118,11 +117,15 @@ $(function() {
         setTimeout(() => updateCaret(elem), 100);
     });
 
+    $(INPUT_SELECTOR).scroll(function () {
+        updateCaret($(this));
+    });
+
     $('.selectable').focus(function () {
         $(MENU_SELECTOR).children('.selectable').removeClass('focus');
         $(this).addClass('focus');
-        if ($(this).children('input').length) {
-            $(this).children('input').focus();
+        if ($(this).find('input').length) {
+            $(this).find('input').focus();
         }
     });
 
@@ -133,4 +136,11 @@ $(function() {
             elemSelectable.addClass('focus');
         }
     });
+
+    setInterval(() => {
+        const currentFocused = getFocused();
+        if (currentFocused && currentFocused.find('input').length) {
+            currentFocused.find('input').focus();
+        }
+    }, 500);
 });
