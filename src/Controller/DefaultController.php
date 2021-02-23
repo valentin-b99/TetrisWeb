@@ -206,13 +206,21 @@ class DefaultController extends MyAbstractController
         if (!$user)
             return new Response("Cannot find User.", 404);
 
-        if ($request->isMethod("GET")) {
-            $context = array(
-                'firstname' => $user->getFirstname(),
-                'lastname' => $user->getLastname(),
-                'scores' => $user->getScores()
-            );
-            return MyTools::createJsonResponseObject(true, "Username: $username.", $context);
+        $score = new Score();
+        $form = $this->createScoreForm($score);
+        $form->handleRequest($request);
+
+        $context = array(
+            'firstname' => $user->getFirstname(),
+            'lastname' => $user->getLastname(),
+            'username' => $username,
+            'scores' => $user->getScores(),
+            'error' => null
+        );
+
+        if (!$form->isSubmitted() || !$form->isValid()) {
+            $context['form'] = $form->createView();
+            return $this->render('default/user_scores.html.twig', $context);
         }
 
         //Check if an user is logged in
@@ -224,27 +232,20 @@ class DefaultController extends MyAbstractController
         if ($user->getId() !== $user_logged->getId())
             return new Response("You are not allowed to add a Score for another user.", 405);
 
-        $score = new Score();
-        $form = $this->createScoreForm($score);
-        $form->handleRequest($request);
+        $entityManager = $this->getDoctrine()->getManager();
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager = $this->getDoctrine()->getManager();
+        /** @var Score $new_score */
+        $new_score = $form->getData();
+        $new_score->setUser($user_logged);
+        $new_score->setCreatedAt(new \DateTime());
 
-            /** @var Score $new_score */
-            $new_score = $form->getData();
-            $new_score->setUser($user_logged);
-            $new_score->setCreatedAt(new \DateTime());
-
-            try {
-                $entityManager->persist($new_score);
-                $entityManager->flush();
-            } catch (\Exception $e) {
-                return MyTools::createJsonResponseObject(false, "Error: " . $e->getMessage());
-            }
-            return MyTools::createJsonResponseObject(true, "Score successfully saved!");
+        try {
+            $entityManager->persist($new_score);
+            $entityManager->flush();
+        } catch (\Exception $e) {
+            return MyTools::createJsonResponseObject(false, "Error: " . $e->getMessage());
         }
-        return MyTools::createJsonResponseObject(false, "Please fill the form.");
+        return MyTools::createJsonResponseObject(true, "Score successfully saved!");
     }
 
     /**

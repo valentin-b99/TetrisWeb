@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Scores{% endblock %}
+{% block body %}
+    <h4>{{ firstname }} {{ lastname }} - {{ username }}</h4>
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    {% for key, score in scores %}
+        <p>{{ key }}. Score: {{ score.score }}, Level: {{ score.level }}</p>
+    {% endfor %}
+    {{ form(form) }}
+{% endblock body %}
