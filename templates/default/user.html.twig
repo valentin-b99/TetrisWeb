@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {% if form is defined %}
+        Mon profil ({{ username }})
+    {% else %}
+        Profil de {{ user.username }}
+    {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        var backPage = '{{ path('index') }}';
+    </script>
+    <script src="{{ asset('js/menu.js') }}"></script>
+{% endblock %}
+
+{% block body %}
+    {% include 'default/components/logo.html.twig' %}
+
+    {% if form is defined %}
+        {% include 'default/components/title.html.twig' with {'content': "Mon profil"} %}
+
+        {{ form_start(form) }}
+            <div class="gameboy-screen-menu">
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                {{ form_errors(form) }}
+
+                {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.lastname), 'inputComponent': form_widget(form.lastname), 'errorComponent': form_errors(form.lastname)} %}
+                {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.firstname), 'inputComponent': form_widget(form.firstname), 'errorComponent': form_errors(form.firstname)} %}
+                {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.username), 'inputComponent': form_widget(form.username), 'errorComponent': form_errors(form.username)} %}
+                {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.email), 'inputComponent': form_widget(form.email), 'errorComponent': form_errors(form.email)} %}
+                {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.password), 'inputComponent': form_widget(form.password), 'errorComponent': form_errors(form.password)} %}
+                {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.new_password), 'inputComponent': form_widget(form.new_password), 'errorComponent': form_errors(form.new_password), 'class': 'mb-5'} %}
+
+                {% include 'default/components/button.html.twig' with {'buttonForm': form.save, 'class': 'mb-5'} %}
+
+                {% include 'default/components/button.html.twig' with {'href': path('user_scores', {'username': username}), 'content': 'Mes scores', 'class': 'mb-5'} %}
+            </div>
+        {{ form_end(form) }}
+    {% else %}
+        {% include 'default/components/title.html.twig' with {'content': "Profil de " ~ user.username } %}
+
+        <div class="gameboy-screen-menu">
+            {% include 'default/components/input.html.twig' with {'type': 'text', 'name': 'lastname', 'label': 'Nom', 'value': user.lastname, 'otherParams': 'disabled'} %}
+            {% include 'default/components/input.html.twig' with {'type': 'text', 'name': 'firstname', 'label': 'Prenom', 'value': user.firstname, 'otherParams': 'disabled'} %}
+            {% include 'default/components/input.html.twig' with {'type': 'text', 'name': 'username', 'label': 'Pseudo', 'value': user.username, 'otherParams': 'disabled'} %}
+            {% include 'default/components/input.html.twig' with {'type': 'text', 'name': 'email', 'label': 'E-mail', 'value': user.email, 'otherParams': 'disabled', 'class': 'mb-5'} %}
+
+            {% include 'default/components/button.html.twig' with {'href': path('user_scores', {'username': user.username}), 'content': 'Scores de ' ~ user.username, 'class': 'mb-5'} %}
+        </div>
+    {% endif %}
+{% endblock body %}
+
+{% block screenFooter %}
+    {% include 'default/components/footer.html.twig' with {'move': true, 'select': true, 'back': true} %}
+{% endblock %}

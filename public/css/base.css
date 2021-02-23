@@ -337,6 +337,19 @@ body {
     transform: translateY(2px);
 }
 
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-menu .input-error {
+    font-size: 11px;
+    line-height: 10px;
+    color: #ce4b19;
+    text-shadow: 2px 2px 0px #303030;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-menu .input-error ul {
+    list-style-type: none;
+    padding: 0;
+    margin-top: -6px;
+}
+
 
 ::-webkit-scrollbar {
     display: none;

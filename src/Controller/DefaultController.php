@@ -13,6 +13,7 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Form\FormError;
 
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -189,7 +190,175 @@ class DefaultController extends MyAbstractController
      */
     public function user(string $username, Request $request)
     {
-        return new Response("TODO");
+        /** @var User $user */
+        $user = $this->userRepository->findOneByUsername($username);
+        if (!$user)
+            return new Response("Cannot find User.", 404);
+
+        if (($userLogged = $this->getUser()) === null || $userLogged->getUsername() !== $username) {
+            return $this->render('default/user.html.twig', array(
+                'user' => $user
+            ));
+        }
+
+
+        //$form = $this->createUserForm($user);
+
+        $form = $this->createFormBuilder()
+            ->add('firstname', TextType::class, array(
+                'required' => true,
+                'label' => "Prenom",
+                'attr' => ['autocomplete' => 'off'],
+                'data' => $user->getFirstname(),
+                'constraints' => array(
+                    new NotBlank([
+                        'message' => 'Veuillez entrer un prénom.',
+                    ]),
+                    new Length([
+                        'maxMessage' => 'Votre prénom ne doit pas faire plus de {{ limit }} charactères.',
+                        'max' => 20,
+                    ]),
+                )
+            ))
+            ->add('lastname', TextType::class, array(
+                'required' => true,
+                'label' => "Nom",
+                'attr' => ['autocomplete' => 'off'],
+                'data' => $user->getLastname(),
+                'constraints' => array(
+                    new NotBlank([
+                        'message' => 'Veuillez entrer un nom.',
+                    ]),
+                    new Length([
+                        'maxMessage' => 'Votre nom ne doit pas faire plus de {{ limit }} charactères.',
+                        'max' => 20,
+                    ]),
+                )
+            ))
+            ->add('username', TextType::class, array(
+                'required' => true,
+                'label' => "Pseudo",
+                'attr' => ['autocomplete' => 'off'],
+                'data' => $user->getUsername(),
+                'constraints' => array(
+                    new NotBlank([
+                        'message' => 'Veuillez entrer un pseudo.',
+                    ]),
+                    new Length([
+                        'maxMessage' => 'Votre pseudo ne doit pas faire plus de {{ limit }} charactères.',
+                        'max' => 20,
+                    ]),
+                )
+            ))
+            ->add('email', TextType::class, array(
+                'required' => true,
+                'label' => "E-mail",
+                'attr' => ['autocomplete' => 'off'],
+                'data' => $user->getEmail(),
+            ))
+            ->add('password', PasswordType::class, array(
+                'required' => false,
+                'label' => "Mot de passe actuel",
+                'attr' => ['autocomplete' => 'off'],
+                'constraints' => array(
+                    new Length([
+                        'min' => 6,
+                        'minMessage' => 'Votre mot de passe ne doit pas faire moins de {{ limit }} charactères.',
+                        'max' => 42,
+                        'maxMessage' => 'Votre mot de passe ne doit pas faire plus de {{ limit }} charactères.',
+                    ]),
+                ),
+            ))
+            ->add('new_password', PasswordType::class, array(
+                'required' => false,
+                'label' => "Nouveau mot de passe",
+                'attr' => ['autocomplete' => 'off'],
+                'constraints' => array(
+                    new Length([
+                        'min' => 6,
+                        'minMessage' => 'Votre mot de passe ne doit pas faire moins de {{ limit }} charactères.',
+                        'max' => 42,
+                        'maxMessage' => 'Votre mot de passe ne doit pas faire plus de {{ limit }} charactères.',
+                    ]),
+                ),
+            ))
+            ->add('save', SubmitType::class, array(
+                'label' => "Enreg. les modifications"
+            ))
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager = $this->getDoctrine()->getManager();
+
+            $new_user = $form->getData();
+
+            if ($new_user['new_password'] && $user->getPassword() !== $this->passwordEncoder->encodePassword($user, $new_user['new_password'])) {
+                $form->get('password')->addError(new FormError('Le mot de passe donné ne concorde pas avec celui que nous possédons.'));
+                return $this->render('default/user.html.twig', array(
+                    'username' => $username,
+                    'form' => $form->createView(),
+                    'error' => null
+                ));
+            }
+
+            $user
+                ->setFirstname($new_user['firstname'])
+                ->setLastname($new_user['lastname']);
+
+            if ($new_user['username'] != $user->getUsername()) {
+                if ($this->userRepository->findOneBy(['username' => $new_user['username']])) {
+                    $form->get('username')->addError(new FormError('Ce pseudo est déjà pris'));
+                    return $this->render('default/user.html.twig', array(
+                        'username' => $username,
+                        'form' => $form->createView(),
+                        'error' => null
+                    ));
+                }
+                $user->setUsername($new_user['username']);
+            }
+            if ($new_user['email'] != $user->getEmail()) {
+                if ($this->userRepository->findOneBy(['email' => $new_user['email']])) {
+                    $form->get('email')->addError(new FormError('Cette e-mail est déjà prise'));
+                    return $this->render('default/user.html.twig', array(
+                        'username' => $username,
+                        'form' => $form->createView(),
+                        'error' => null
+                    ));
+                }
+                $user->setEmail($new_user['email']);
+            }
+
+            if ($new_user['new_password']) {
+                $user->setPassword($this->passwordEncoder->encodePassword(
+                    $user,
+                    $new_user['new_password']
+                ));
+            }
+
+            $error = null;
+            try {
+                $entityManager->persist($user);
+                $entityManager->flush();
+            } catch (\Exception $e) {
+                $error = $e->getMessage();
+
+                return $this->render('default/user.html.twig', array(
+                    'username' => $username,
+                    'form' => $form->createView(),
+                    'error' => "Error: " . $error
+                ));
+            }
+
+            return $this->redirectToRoute('user', ['username' => $username]);
+        }
+
+        return $this->render('default/user.html.twig', array(
+            'username' => $username,
+            'form' => $form->createView(),
+            'error' => null
+        ));
     }
 
     /**
@@ -283,7 +452,7 @@ class DefaultController extends MyAbstractController
             ->add('firstname', TextType::class, array(
                 'required' => true,
                 'label' => "Prenom",
-                'attr'=>['autocomplete' => 'off'],
+                'attr' => ['autocomplete' => 'off'],
                 'constraints' => array(
                     new NotBlank([
                         'message' => 'Veuillez entrer un prénom.',
@@ -297,7 +466,7 @@ class DefaultController extends MyAbstractController
             ->add('lastname', TextType::class, array(
                 'required' => true,
                 'label' => "Nom",
-                'attr'=>['autocomplete' => 'off'],
+                'attr' => ['autocomplete' => 'off'],
                 'constraints' => array(
                     new NotBlank([
                         'message' => 'Veuillez entrer un nom.',
@@ -311,7 +480,7 @@ class DefaultController extends MyAbstractController
             ->add('username', TextType::class, array(
                 'required' => true,
                 'label' => "Pseudo",
-                'attr'=>['autocomplete' => 'off'],
+                'attr' => ['autocomplete' => 'off'],
                 'constraints' => array(
                     new NotBlank([
                         'message' => 'Veuillez entrer un pseudo.',
@@ -325,12 +494,12 @@ class DefaultController extends MyAbstractController
             ->add('email', TextType::class, array(
                 'required' => true,
                 'label' => "E-mail",
-                'attr'=>['autocomplete' => 'off']
+                'attr' => ['autocomplete' => 'off']
             ))
             ->add('password', PasswordType::class, array(
                 'required' => true,
                 'label' => "Mot de passe",
-                'attr'=>['autocomplete' => 'off'],
+                'attr' => ['autocomplete' => 'off'],
                 'constraints' => array(
                     new NotBlank([
                         'message' => 'Veuillez entrer un mot de passe.',

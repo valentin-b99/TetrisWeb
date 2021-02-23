@@ -20,3 +20,11 @@
         <span class="prompt-after">_</span>
     </div>
 </div>
+
+<div class="input-error">
+    {% if errorComponent is defined %}
+        {{ errorComponent | raw }}
+    {% elseif error is defined %}
+        <div>{{ error }}</div>
+    {% endif %}
+</div>

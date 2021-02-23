@@ -21,11 +21,11 @@
             {% endif %}
             {{ form_errors(form) }}
 
-            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.lastname), 'inputComponent': form_widget(form.lastname)} %}
-            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.firstname), 'inputComponent': form_widget(form.firstname)} %}
-            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.username), 'inputComponent': form_widget(form.username)} %}
-            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.email), 'inputComponent': form_widget(form.email)} %}
-            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.password), 'inputComponent': form_widget(form.password), 'class': 'mb-5'} %}
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.lastname), 'inputComponent': form_widget(form.lastname), 'errorComponent': form_errors(form.lastname)} %}
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.firstname), 'inputComponent': form_widget(form.firstname), 'errorComponent': form_errors(form.firstname)} %}
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.username), 'inputComponent': form_widget(form.username), 'errorComponent': form_errors(form.username)} %}
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.email), 'inputComponent': form_widget(form.email), 'errorComponent': form_errors(form.email)} %}
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.password), 'inputComponent': form_widget(form.password), 'errorComponent': form_errors(form.password), 'class': 'mb-5'} %}
 
             {% include 'default/components/button.html.twig' with {'buttonForm': form.save, 'class': 'mb-5'} %}
         </div>
