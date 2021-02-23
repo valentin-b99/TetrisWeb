@@ -19,7 +19,9 @@
         <div class="gameboy-screen-menu">
             {# If there's any error, display it to the user #}
             {% if error %}
-                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                <div class="input-error">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
             {% endif %}
 
             {% include 'default/components/input.html.twig' with {'type': 'text', 'name': 'username', 'label': 'Pseudo', 'value': last_username, 'otherParams': 'maxlength=20 required autocomplete=off'} %}
