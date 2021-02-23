@@ -207,6 +207,7 @@ body {
     justify-content: space-around;
     align-items: center;
     padding: 2px 0;
+    height: 18px;
     text-transform: uppercase;
     color: #ccc;
     font-size: 9px;
@@ -348,6 +349,105 @@ body {
     list-style-type: none;
     padding: 0;
     margin-top: -6px;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table {
+    max-width: 95%;
+    margin: 0 auto;
+    background: #D75C2D;
+    border-radius: 4px;
+    padding: 10px 6px;
+    color: #fff;
+    transition-duration: 300ms;
+    width: 100%;
+    outline: none;
+    border: none;
+    font-size: 10px;
+    text-align: center;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead tr {
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody tr {
+    background-color: transparent;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody tr td:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody tr td:last-child {
+    border-radius: 0 4px 4px 0;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead td {
+    border-bottom: 2px dashed #BD3C0B;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table.no-footer {
+    border: none;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th:not(:last-child),
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody td:not(:last-child) {
+    border-right: 2px solid #BD3C0B;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody th,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody td {
+    padding: 4px 8px;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_asc,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_asc.selectable.focus span {
+    background-image: url(../images/sort_asc.png);
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_desc,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_desc.selectable.focus span {
+    background-image: url(../images/sort_desc.png);
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting.selectable.focus span {
+    background-image: url(../images/sort_both.png);
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table .selectable {
+    transition: background-color 300ms;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody .selectable.focus,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody .selectable:focus,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .selectable.focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .selectable:focus span {
+    background-color: #F87442;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable.focus {
+    position: relative;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable span {
+    display: none;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable.focus span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-repeat: no-repeat;
+    background-position: center right;
+    border-radius: 4px;
 }
 
 

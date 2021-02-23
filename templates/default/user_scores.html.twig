@@ -13,10 +13,7 @@
 {% endblock %}
 
 {% block javascripts %}
-    <script>
-        var backPage = true;
-    </script>
-    <script src="{{ asset('js/menu.js') }}"></script>
+    <script src="{{ asset('js/scores.js') }}"></script>
 
     <script src="//cdn.datatables.net/1.10.23/js/jquery.dataTables.min.js"></script>
     <script>
@@ -25,6 +22,7 @@
                 paging: false,
                 searching: false,
                 info: false,
+                order: [[ 0, "desc" ]],
             });
         });
     </script>
@@ -45,26 +43,28 @@
         </div>
     {% endif %}
 
-    <table id="table-scores" class="display" style="width:100%">
-        <thead>
-            <tr>
-                <th>Score</th>
-                <th>Niveau</th>
-                <th>Date</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for key, score in scores %}
+    <div class="gameboy-screen-table">
+        <table id="table-scores">
+            <thead>
                 <tr>
-                    <td>{{ score.score }}</td>
-                    <td>{{ score.level }}</td>
-                    <td>{{ score.createdAt | date("m/d/Y H:i") }}</td>
+                    <th class="selectable">Score</th>
+                    <th class="selectable">Niv.</th>
+                    <th class="selectable">Date</th>
                 </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {% for key, score in scores %}
+                    <tr class="selectable disabled">
+                        <td>{{ score.score }}</td>
+                        <td>{{ score.level }}</td>
+                        <td><small>{{ score.createdAt | date("m/d/Y H:i") }}</small></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock body %}
 
 {% block screenFooter %}
-    {% include 'default/components/footer.html.twig' with {'move': true, 'back': true} %}
+    {% include 'default/components/footer.html.twig' with {'move': true, 'select': true, 'back': true} %}
 {% endblock %}

@@ -28,6 +28,7 @@ $(function() {
         if (firstSelectable.find('input').length) {
             firstSelectable.find('input').focus();
         }
+        setSelectIcon();
         scrollToFocus();
     };
 
@@ -58,7 +59,7 @@ $(function() {
 
     const focusNext = () => {
         const currentFocused = getFocused();
-        if (!currentFocused) {
+        if (!currentFocused.length) {
             focusFirst();
         } else {
             const index = $(MENU_SELECTOR).children('.selectable').index(currentFocused);
@@ -80,7 +81,7 @@ $(function() {
     const select = () => {
         const currentFocused = getFocused();
         var href;
-        if (!currentFocused) {
+        if (!currentFocused.length) {
             focusFirst();
         } else if (href = currentFocused.attr('href')) {
             window.location.href = href;
@@ -95,9 +96,7 @@ $(function() {
         }
     };
 
-    const menu = () => {
-        window.location.href = '/';
-    };
+    const menu = () => window.location.href = '/';
 
     $('#gameboy-button-left').click(focusPrev);
     $('#gameboy-button-right').click(focusNext);
@@ -137,9 +136,20 @@ $(function() {
         }
     });
 
+    const setSelectIcon = () => {
+        const currentFocused = getFocused();
+        if (!currentFocused.length) {
+            $('#select-indicator').addClass('d-none');
+        } else {
+            $('#select-indicator').removeClass('d-none');
+        }
+    };
+
+    setSelectIcon();
     setInterval(() => {
         const currentFocused = getFocused();
-        if (currentFocused && currentFocused.find('input').length) {
+        setSelectIcon();
+        if (currentFocused.length && currentFocused.find('input').length) {
             currentFocused.find('input').focus();
         }
     }, 500);

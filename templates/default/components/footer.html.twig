@@ -1,22 +1,36 @@
 <div class="gameboy-screen-footer">
     {% if move is defined %}
-        <div class="d-flex align-items-center justify-content-center">
+        <div id="move-indicator" class="d-flex align-items-center justify-content-center">
             <img src="{{ asset('images/gameboy/screen-footer/arrows.svg') }}" alt="<⌄>" class="footer-icon" style="height: 10px; width: unset;">
             <span>Deplacer</span>
         </div>
     {% endif %}
 
     {% if select is defined %}
-        <div class="d-flex align-items-center justify-content-center">
+        <div id="select-indicator" class="d-flex align-items-center justify-content-center">
             <img src="{{ asset('images/gameboy/screen-footer/double-arrow.svg') }}" alt="︾" class="footer-icon">
             <span>Selectionner</span>
         </div>
     {% endif %}
 
+    {% if down is defined %}
+        <div id="down-indicator" class="d-flex align-items-center justify-content-center">
+            <img src="{{ asset('images/gameboy/screen-footer/double-arrow.svg') }}" alt="︾" class="footer-icon">
+            <span>Descendre</span>
+        </div>
+    {% endif %}
+
     {% if back is defined %}
-        <div class="d-flex align-items-center justify-content-center">
+        <div id="back-indicator" class="d-flex align-items-center justify-content-center">
             <img src="{{ asset('images/gameboy/screen-footer/rotating-arrow.svg') }}" alt="⟳" class="footer-icon">
             <span>Retour</span>
+        </div>
+    {% endif %}
+
+    {% if rotate is defined %}
+        <div id="rotate-indicator" class="d-flex align-items-center justify-content-center">
+            <img src="{{ asset('images/gameboy/screen-footer/rotating-arrow.svg') }}" alt="⟳" class="footer-icon">
+            <span>Tourner</span>
         </div>
     {% endif %}
 </div>
