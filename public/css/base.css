@@ -221,6 +221,15 @@ body {
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-logo {
     width: 136px;
     margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-title {
+    font-size: 20px;
+    color: #ce4b19;
+    text-shadow: 2px 2px 0px #303030;
+    max-width: 90%;
+    text-align: center;
     margin-bottom: 30px;
 }
 

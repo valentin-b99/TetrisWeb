@@ -13,6 +13,8 @@
 {% block body %}
     {% include 'default/components/logo.html.twig' %}
 
+    {% include 'default/components/title.html.twig' with {'content': 'Connexion'} %}
+
     <form method="post">
         <div class="gameboy-screen-menu">
             {# If there's any error, display it to the user #}

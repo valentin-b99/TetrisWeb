@@ -1,0 +1,7 @@
+<h2 class="gameboy-screen-title {% if class is defined %}{{ class }}{% endif %}">
+    {% if raw is defined %}
+        {{ content | raw }}
+    {% else %}
+        {{ content }}
+    {% endif %}
+</h2>

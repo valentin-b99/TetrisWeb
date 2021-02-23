@@ -12,6 +12,8 @@
 {% block body %}
     {% include 'default/components/logo.html.twig' %}
 
+    {% include 'default/components/title.html.twig' with {'content': "Création d'un compte"} %}
+
     {{ form_start(form) }}
         <div class="gameboy-screen-menu">
             {% if error %}
