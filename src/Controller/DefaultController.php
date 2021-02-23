@@ -106,7 +106,7 @@ class DefaultController extends MyAbstractController
         // Retrive the last email entered by the user
         $lastUsername = $authenticationUtils->getLastUsername();
 
-        return $this->render('security/login.html.twig', [
+        return $this->render('default/login.html.twig', [
             'last_username' => $lastUsername,
             'error' => $error
         ]);
@@ -275,37 +275,42 @@ class DefaultController extends MyAbstractController
         return $this->createFormBuilder($user)
             ->add('firstname', TextType::class, array(
                 'required' => true,
-                'label' => "Firstname: "
+                'label' => "Prenom",
+                'attr'=>['autocomplete' => 'off']
             ))
             ->add('lastname', TextType::class, array(
                 'required' => true,
-                'label' => "Lastname: "
+                'label' => "Nom",
+                'attr'=>['autocomplete' => 'off']
             ))
             ->add('username', TextType::class, array(
                 'required' => true,
-                'label' => "Username: "
+                'label' => "Pseudo",
+                'attr'=>['autocomplete' => 'off']
             ))
             ->add('email', TextType::class, array(
                 'required' => true,
-                'label' => "E-mail: "
+                'label' => "E-mail",
+                'attr'=>['autocomplete' => 'off']
             ))
             ->add('password', PasswordType::class, array(
                 'required' => true,
-                'label' => "Password: ",
+                'label' => "Mot de passe",
+                'attr'=>['autocomplete' => 'off'],
                 'constraints' => array(
                     new NotBlank([
-                        'message' => 'Please enter a password',
+                        'message' => 'Veuillez entrer un mot de passe.',
                     ]),
                     new Length([
                         'min' => 6,
-                        'minMessage' => 'Your password should be at least {{ limit }} characters',
+                        'minMessage' => 'Votre mot de passe ne doit pas faire moins de {{ limit }} charactères.',
                         // max length allowed by Symfony for security reasons
                         'max' => 4096,
                     ]),
                 ),
             ))
             ->add('save', SubmitType::class, array(
-                'label' => 'Register'
+                'label' => "S'enregistrer"
             ))
             ->getForm();
     }

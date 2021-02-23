@@ -2,6 +2,12 @@
     <a href="{{ href }}" class="gameboy-screen-button selectable mb-3 {% if class is defined %}{{ class }}{% endif %}">
         {{ content }}
     </a>
+{% elseif buttonForm is defined %}
+    {% if class is defined %}
+        {{ form_widget(buttonForm, {'attr': {'class': 'gameboy-screen-button selectable mb-3 ' ~ class}}) }}
+    {% else %}
+        {{ form_widget(buttonForm, {'attr': {'class': 'gameboy-screen-button selectable mb-3'}}) }}
+    {% endif %}
 {% else %}
     {% if type is not defined %}
         {% set type = 'button' %}

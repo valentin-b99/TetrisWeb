@@ -1,10 +1,35 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Register{% endblock %}
+{% block title %}S'enregistrer{% endblock %}
+
+{% block javascripts %}
+    <script>
+        var backPage = '{{ path('index') }}';
+    </script>
+    <script src="{{ asset('js/menu.js') }}"></script>
+{% endblock %}
+
 {% block body %}
-    <h1>Please register:</h1>
-    {% if error %}
-        <div class="alert alert-danger">{{ error }}</div>
-    {% endif %}
-    {{ form(form) }}
+    {% include 'default/components/logo.html.twig' %}
+
+    {{ form_start(form) }}
+        <div class="gameboy-screen-menu">
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+            {{ form_errors(form) }}
+
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.lastname), 'inputComponent': form_widget(form.lastname)} %}
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.firstname), 'inputComponent': form_widget(form.firstname)} %}
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.username), 'inputComponent': form_widget(form.username)} %}
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.email), 'inputComponent': form_widget(form.email)} %}
+            {% include 'default/components/input.html.twig' with {'labelComponent': form_label(form.password), 'inputComponent': form_widget(form.password), 'class': 'mb-5'} %}
+
+            {% include 'default/components/button.html.twig' with {'buttonForm': form.save, 'class': 'mb-5'} %}
+        </div>
+    {{ form_end(form) }}
 {% endblock body %}
+
+{% block screenFooter %}
+    {% include 'default/components/footer.html.twig' with {'move': true, 'select': true, 'back': true} %}
+{% endblock %}

@@ -4,6 +4,9 @@
 {% block title %}Se connecter{% endblock %}
 
 {% block javascripts %}
+    <script>
+        var backPage = '{{ path('index') }}';
+    </script>
     <script src="{{ asset('js/menu.js') }}"></script>
 {% endblock %}
 
@@ -28,5 +31,5 @@
 {% endblock %}
 
 {% block screenFooter %}
-    {% include 'default/components/footer.html.twig' with {'move': true, 'select': true} %}
+    {% include 'default/components/footer.html.twig' with {'move': true, 'select': true, 'back': true} %}
 {% endblock %}
