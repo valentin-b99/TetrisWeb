@@ -96,7 +96,7 @@ class DefaultController extends MyAbstractController
             return $this->redirectToRoute('index');
 
         $score = new Score();
-        $form = $this->createScoreForm($score);
+        $form = $this->createScoreForm($score, $user->getUsername());
         $form->handleRequest($request);
 
         $context = array(
@@ -104,7 +104,7 @@ class DefaultController extends MyAbstractController
             'form' => $form->createView(),
             'error' => null
         );
-        
+
         return $this->render('default/game.html.twig', $context);
     }
 
@@ -407,7 +407,7 @@ class DefaultController extends MyAbstractController
             return new Response("Cannot find User.", 404);
 
         $score = new Score();
-        $form = $this->createScoreForm($score);
+        $form = $this->createScoreForm($score, $username);
         $form->handleRequest($request);
 
         $context = array(
@@ -449,11 +449,13 @@ class DefaultController extends MyAbstractController
     /**
      * Create a ScoreForm
      * @param Score $score
+     * @param string $username
      * @return FormInterface
      */
-    private function createScoreForm(Score $score): FormInterface
+    private function createScoreForm(Score $score, string $username): FormInterface
     {
         return $this->createFormBuilder($score)
+            ->setAction($this->generateUrl('user_scores', array('username' => $username)))
             ->add('score', IntegerType::class, array(
                 'required' => true,
                 'label' => "Score: ",
