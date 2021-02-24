@@ -546,16 +546,15 @@ Tetris.prototype = {
 
 	// Bind game events
 	_initEvents:function(){
-		window.addEventListener('keydown',utils.proxy(this._keydownHandler,this),false);
-		views.btnRestart.addEventListener('click',utils.proxy(this._restartHandler,this),false);
-		views.btnPRestart.addEventListener('click',utils.proxy(this._restartHandler,this),false);
+		const that = this;
 
-		$('#continue').click(function () {
-			tetris.unpause();
-		});
+		if (!$._data( $(document).get(0), 'events' )?.keydown?.length) {
+			$(document).keydown(function (e) {
+				that._keydownHandler(e);
+			});
+		}
 
 		if (!$._data( $('#gameboy-button-left').get(0), 'events' )?.click?.length) {
-			const that = this;
 			$('#gameboy-button-rotate').click(function () {
 				that._btnUpHandler()
 			});
@@ -570,6 +569,16 @@ Tetris.prototype = {
 			});
 			$('#gameboy-button-double-down').click(function () {
 				that._btnBottomHandler()
+			});
+
+			$('#continue').click(function () {
+				that.unpause();
+			});
+			$('#restart').click(function () {
+				that._restartHandler();
+			});
+			$('#p-restart').click(function () {
+				that._restartHandler();
 			});
 		}
 	},
