@@ -101,29 +101,11 @@ class DefaultController extends MyAbstractController
 
         $context = array(
             'user' => $user,
+            'form' => $form->createView(),
             'error' => null
         );
-
-        //Printing game
-        if ($request->isMethod('GET') || !$form->isSubmitted() || !$form->isValid()) {
-            $context['form'] = $form->createView();
-            return $this->render('default/game.html.twig', $context);
-        }
-
-        $entityManager = $this->getDoctrine()->getManager();
-
-        /** @var Score $new_score */
-        $new_score = $form->getData();
-        $new_score->setUser($user);
-        $new_score->setCreatedAt(new \DateTime());
-
-        try {
-            $entityManager->persist($new_score);
-            $entityManager->flush();
-        } catch (\Exception $e) {
-            return MyTools::createJsonResponseObject(false, "Error: " . $e->getMessage());
-        }
-        return MyTools::createJsonResponseObject(true, "Score successfully saved!");
+        
+        return $this->render('default/game.html.twig', $context);
     }
 
     /**
@@ -424,6 +406,10 @@ class DefaultController extends MyAbstractController
         if (!$user)
             return new Response("Cannot find User.", 404);
 
+        $score = new Score();
+        $form = $this->createScoreForm($score);
+        $form->handleRequest($request);
+
         $context = array(
             'userLogged' => $this->getUser(),
             'user' => $user,
@@ -431,7 +417,33 @@ class DefaultController extends MyAbstractController
             'error' => null
         );
 
-        return $this->render('default/user_scores.html.twig', $context);
+        if (!$form->isSubmitted() || !$form->isValid()) {
+            return $this->render('default/user_scores.html.twig', $context);
+        }
+
+        //Check if an user is logged in
+        /** @var User $user_logged */
+        if (!$this->isGranted('IS_AUTHENTICATED_FULLY') || ($user_logged = $this->getUser()) === null)
+            return $this->redirectToRoute('index');
+
+        //Checking if ID's match
+        if ($user->getId() !== $user_logged->getId())
+            return new Response("You are not allowed to add a Score for another user.", 405);
+
+        $entityManager = $this->getDoctrine()->getManager();
+
+        /** @var Score $new_score */
+        $new_score = $form->getData();
+        $new_score->setUser($user_logged);
+        $new_score->setCreatedAt(new \DateTime());
+
+        try {
+            $entityManager->persist($new_score);
+            $entityManager->flush();
+        } catch (\Exception $e) {
+            return MyTools::createJsonResponseObject(false, "Error: " . $e->getMessage());
+        }
+        return MyTools::createJsonResponseObject(true, "Score successfully saved!");
     }
 
     /**
