@@ -554,21 +554,24 @@ Tetris.prototype = {
 			});
 		}
 
-		if (!$._data( $('#gameboy-button-left').get(0), 'events' )?.click?.length) {
+		if (!$._data( $('#gameboy-button-rotate').get(0), 'events' )?.click?.length) {
 			$('#gameboy-button-rotate').click(function () {
-				that._btnUpHandler()
+				that._btnUpHandler();
 			});
+		}
+
+		if (!$._data( $('#gameboy-button-left').get(0), 'events' )?.click?.length) {
 			$('#gameboy-button-bottom').click(function () {
-				that._btnDownHandler()
+				that._btnDownHandler();
 			});
 			$('#gameboy-button-left').click(function () {
-				that._btnLeftHandler()
+				that._btnLeftHandler();
 			});
 			$('#gameboy-button-right').click(function () {
-				that._btnRightHandler()
+				that._btnRightHandler();
 			});
 			$('#gameboy-button-double-down').click(function () {
-				that._btnBottomHandler()
+				that._btnBottomHandler();
 			});
 
 			$('#continue').click(function () {
