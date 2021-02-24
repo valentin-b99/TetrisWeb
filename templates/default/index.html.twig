@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil ({% if userConnected is not null %}{{ userConnected.username }}{% endif %}){% endblock %}
+{% block title %}Accueil{% if userConnected is not null %} ({{ userConnected.username }}){% endif %}{% endblock %}
 
 {% block javascripts %}
     <script src="{{ asset('js/menu.js') }}"></script>

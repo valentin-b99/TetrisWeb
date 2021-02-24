@@ -91,17 +91,16 @@ class DefaultController extends MyAbstractController
         /** @var User $user */
         $user = $this->getUser();
 
-        //Check if an user is logged in
-        if (!$this->isGranted('IS_AUTHENTICATED_FULLY') || !$user)
-            return $this->redirectToRoute('index');
-
         $score = new Score();
-        $form = $this->createScoreForm($score, $user->getUsername());
-        $form->handleRequest($request);
+        $form = null;
+        if ($user) {
+            $form = $this->createScoreForm($score, $user->getUsername());
+            $form->handleRequest($request);
+        }
 
         $context = array(
             'user' => $user,
-            'form' => $form->createView(),
+            'form' => $form ? $form->createView() : null,
             'error' => null
         );
 
@@ -458,16 +457,11 @@ class DefaultController extends MyAbstractController
             ->setAction($this->generateUrl('user_scores', array('username' => $username)))
             ->add('score', IntegerType::class, array(
                 'required' => true,
-                'label' => "Score: ",
                 'constraints' => array(new NotBlank())
             ))
             ->add('level', IntegerType::class, array(
                 'required' => true,
-                'label' => "Level: ",
                 'constraints' => array(new NotBlank())
-            ))
-            ->add('save', SubmitType::class, array(
-                'label' => 'Save'
             ))
             ->getForm();
     }

@@ -1,0 +1,144 @@
+.gameboy-screen-game {
+    width: 100%;
+    height: 100%;
+    padding: 8px 8px 26px 8px;
+}
+
+#tetris {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+#tetris #scene {
+    height: 100%;
+}
+
+#side {
+    width: 100%;
+    margin-left: 5px;
+    overflow: hidden;
+    background: rgba(91, 91, 91, 0.90);
+    text-align: center;
+    padding: 15px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 35%;
+}
+
+#side .title {
+    font-size: 11px;
+    line-height: 11px;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: #CCCCCC;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+#side .title span {
+    letter-spacing: -0.03em;
+    color: #D75C2D;
+    margin-top: 12px;
+}
+
+#level {
+    font-size: 14px;
+}
+
+#score {
+    font-size: 11px;
+}
+
+#rewardInfo {
+    color: #ffb652;
+    font-size: 20px;
+}
+
+#preview {
+    background: #505050;
+}
+
+#pseudo {
+    font-size: 11px;
+    color: #CCCCCC;
+}
+
+.animated {
+    -webkit-animation-duration: 1.5s;
+    animation-duration: 1.5s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+}
+
+
+@-webkit-keyframes fadeOutUp {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        -webkit-transform: translate3d(0, -100%, 0);
+        transform: translate3d(0, -100%, 0);
+    }
+}
+
+@keyframes fadeOutUp {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        -webkit-transform: translate3d(0, -100%, 0);
+        -ms-transform: translate3d(0, -100%, 0);
+        transform: translate3d(0, -100%, 0);
+    }
+}
+
+.fadeOutUp {
+    -webkit-animation-name: fadeOutUp;
+    animation-name: fadeOutUp;
+}
+
+
+#gameOver,
+#gamePause {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgb(30, 30, 30, 70%);
+    padding: 30px;
+    text-align: center;
+}
+
+#gameOver h1,
+#gamePause h1 {
+    font-size: 28px;
+    color: #ffb652;
+    margin-bottom: 25px;
+}
+
+#gameOver h3,
+#gamePause h3 {
+    font-size: 20px;
+    color: #CCCCCC;
+}
+
+#gameOver h4,
+#gamePause h4 {
+    font-size: 17px;
+    color: #CCCCCC;
+}
+
+#gameOver h3 span,
+#gameOver h4 span,
+#gamePause h3 span,
+#gamePause h4 span {
+    color: #D75C2D;
+}

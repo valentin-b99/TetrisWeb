@@ -40,10 +40,10 @@
 		ctx.beginPath();
 		ctx.moveTo(p1.x,p1.y);
 		ctx.lineTo(p2.x,p2.y);
-		
+
 		ctx.lineWidth=1;
 		ctx.strokeStyle= color;
-		
+
 		ctx.stroke();
 		ctx.closePath();
 	};
@@ -62,7 +62,7 @@
 		grd.addColorStop(1, color2);
 		ctx.fillStyle = grd;
 		ctx.fill();
-		
+
 
 		for (var i = 1; i < colCount; i++) {
 			var x = gridSize*i+0.5;
@@ -131,7 +131,7 @@
 						drawBox(this.sceneContext,row[j],j*this.gridSize,i*this.gridSize,this.gridSize);
 					}
 				}
-			}	
+			}
 		},
 		//Draw preview data
 		drawPreview:function(){
@@ -198,11 +198,11 @@ var rowCount = 20;
 //previewCount
 var previewCount = 6;
 
-//scene gradient start color 
-var sceneBgStart = '#8e9ba6';
+//scene gradient start color
+var sceneBgStart = 'rgba(91, 91, 91, 0.90)';
 
-//scene gradient end color 
-var sceneBgEnd = '#5c6975';
+//scene gradient end color
+var sceneBgEnd = 'rgba(91, 91, 91, 0.90)';
 
 //preview background color
 var previewBg = '#2f2f2f';
@@ -218,8 +218,8 @@ var boxBorderColor = 'rgba(255,255,255,0.5)';
 var defaultInterval = 600;
 
 
-// Level update interval 
-var levelInterval = 120 * 1000; 
+// Level update interval
+var levelInterval = 120 * 1000;
 
 
 
@@ -304,11 +304,11 @@ var checkFullRows = function(matrix){
   		}
   	}
 
-  	return rowNumbers;	
+  	return rowNumbers;
 };
 
 /**
-	Remove one row from game matrix. 
+	Remove one row from game matrix.
 	copy each previous row data to  next row  which row number less than row;
 */
 var removeOneRow = function(matrix,row){
@@ -319,9 +319,9 @@ var removeOneRow = function(matrix,row){
 				matrix[i][j] = matrix[i-1][j];
 			}else{
 				matrix[i][j] = 0 ;
-			}	
+			}
 		}
-	}	
+	}
 };
 /**
 	Remove rows from game matrix by row numbers.
@@ -351,7 +351,7 @@ var checkGameOver = function(matrix){
 */
 var calcRewards = function(rows){
 	if (rows&&rows.length>1){
-		return Math.pow(2,rows.length - 1)*100;	
+		return Math.pow(2,rows.length - 1)*100;
 	}
 	return 0;
 };
@@ -391,11 +391,11 @@ function Tetris(id){
 Tetris.prototype = {
 
 	init:function(options){
-		
+
 		var cfg = this.config = utils.extend(options,defaults);
 		this.interval = consts.DEFAULT_INTERVAL;
-		
-		
+
+
 		views.init(this.id, cfg.maxWidth,cfg.maxHeight);
 
 		canvas.init(views.scene,views.preview);
@@ -412,8 +412,10 @@ Tetris.prototype = {
 	reset:function(){
 		this.running = false;
 		this.isGameOver = false;
+		this.isPause = false;
 		this.level = 1;
 		this.score = 0;
+		this._fireShape();
 		this.startTime = new Date().getTime();
 		this.currentTime = this.startTime;
 		this.prevTime = this.startTime;
@@ -427,13 +429,21 @@ Tetris.prototype = {
 	//Start game
 	start:function(){
 		this.running = true;
+		views.setGamePause(this.running);
 		window.requestAnimationFrame(utils.proxy(this._refresh,this));
 	},
 	//Pause game
 	pause:function(){
 		this.running = false;
+		this.isPause = true;
 		this.currentTime = new Date().getTime();
 		this.prevTime = this.currentTime;
+		views.setGamePause(this.running);
+	},
+	//Unpause game
+	unpause:function(){
+		this.isPause = false;
+		this.start();
 	},
 	//Game over
 	gamveOver:function(){
@@ -441,10 +451,10 @@ Tetris.prototype = {
 	},
 	// All key event handlers
 	_keydownHandler:function(e){
-		
+
 		var matrix = this.matrix;
 
-		if(!e) { 
+		if(!e) {
 			var e = window.event;
 		}
 		if (this.isGameOver||!this.shape){
@@ -454,10 +464,10 @@ Tetris.prototype = {
 		switch(e.keyCode){
 			case 37:{this.shape.goLeft(matrix);this._draw();}
 			break;
-			
+
 			case 39:{this.shape.goRight(matrix);this._draw();}
 			break;
-			
+
 			case 38:{this.shape.rotate(matrix);this._draw();}
 			break;
 
@@ -481,7 +491,7 @@ Tetris.prototype = {
 		if (this.isGameOver||!this.shape){
 			return;
 		}
-	
+
 		this.shape.rotate(matrix);
 		this._draw();
 	},
@@ -493,7 +503,7 @@ Tetris.prototype = {
 		if (this.isGameOver||!this.shape){
 			return;
 		}
-	
+
 		this.shape.goDown(matrix);
 		this._draw();
 	},
@@ -505,7 +515,7 @@ Tetris.prototype = {
 		if (this.isGameOver||!this.shape){
 			return;
 		}
-	
+
 		this.shape.goLeft(matrix);
 		this._draw();
 	},
@@ -517,7 +527,7 @@ Tetris.prototype = {
 		if (this.isGameOver||!this.shape){
 			return;
 		}
-	
+
 		this.shape.goRight(matrix);
 		this._draw();
 	},
@@ -529,7 +539,7 @@ Tetris.prototype = {
 		if (this.isGameOver||!this.shape){
 			return;
 		}
-	
+
 		this.shape.goBottom(matrix);
 		this._draw();
 	},
@@ -538,12 +548,30 @@ Tetris.prototype = {
 	_initEvents:function(){
 		window.addEventListener('keydown',utils.proxy(this._keydownHandler,this),false);
 		views.btnRestart.addEventListener('click',utils.proxy(this._restartHandler,this),false);
+		views.btnPRestart.addEventListener('click',utils.proxy(this._restartHandler,this),false);
 
-		document.getElementById('btn_up').addEventListener('click',utils.proxy(this._btnUpHandler,this),false);
-		document.getElementById('btn_down').addEventListener('click',utils.proxy(this._btnDownHandler,this),false);
-		document.getElementById('btn_left').addEventListener('click',utils.proxy(this._btnLeftHandler,this),false);
-		document.getElementById('btn_right').addEventListener('click',utils.proxy(this._btnRightHandler,this),false);
-		document.getElementById('btn_bottom').addEventListener('click',utils.proxy(this._btnBottomHandler,this),false);
+		$('#continue').click(function () {
+			tetris.unpause();
+		});
+
+		if (!$._data( $('#gameboy-button-left').get(0), 'events' )?.click?.length) {
+			const that = this;
+			$('#gameboy-button-rotate').click(function () {
+				that._btnUpHandler()
+			});
+			$('#gameboy-button-bottom').click(function () {
+				that._btnDownHandler()
+			});
+			$('#gameboy-button-left').click(function () {
+				that._btnLeftHandler()
+			});
+			$('#gameboy-button-right').click(function () {
+				that._btnRightHandler()
+			});
+			$('#gameboy-button-double-down').click(function () {
+				that._btnBottomHandler()
+			});
+		}
 	},
 
 	// Fire a new random shape
@@ -553,10 +581,10 @@ Tetris.prototype = {
 		this._draw();
 		canvas.drawPreviewShape(this.preparedShape);
 	},
-	
+
 	// Draw game data
 	_draw:function(){
-		canvas.drawScene(); 
+		canvas.drawScene();
 		canvas.drawShape(this.shape);
 		canvas.drawMatrix(this.matrix);
 	},
@@ -572,7 +600,7 @@ Tetris.prototype = {
 			this._checkLevel();
 		}
 		if (!this.isGameOver){
-			window.requestAnimationFrame(utils.proxy(this._refresh,this));	
+			window.requestAnimationFrame(utils.proxy(this._refresh,this));
 		}
 	},
 	// Update game data
@@ -586,9 +614,21 @@ Tetris.prototype = {
 		}
 		this._draw();
 		this.isGameOver = checkGameOver(this.matrix);
-		views.setGameOver(this.isGameOver);
 		if (this.isGameOver){
+			views.setGameOver(this.isGameOver);
 			views.setFinalScore(this.score);
+			views.setFinalLevel(this.level);
+			$('#form_score').val(this.score);
+			$('#form_level').val(this.level);
+			const $form = $('form[name="form"]');
+			$.post($form.attr('action'), $form.serialize());
+		}
+		if (!this.running && this.isPause){
+			views.setGamePause(this.running);
+			$('#currentScore').text(this.score);
+			$('#currentLevel').text(this.level);
+		} else {
+			this._initEvents();
 		}
 	},
 	// Check and update game data
@@ -596,7 +636,7 @@ Tetris.prototype = {
 		var rows = checkFullRows(this.matrix);
 		if (rows.length){
 			removeRows(this.matrix,rows);
-			
+
 			var score = calcScore(rows);
 			var reward = calcRewards(rows);
 			this.score += score + reward;
@@ -632,7 +672,7 @@ var COLORS =  consts.COLORS;
 var COLUMN_COUNT = consts.COLUMN_COUNT;
 
 /**
-	Defined all shapes used in Tetris game. 
+	Defined all shapes used in Tetris game.
 	You can add more shapes if you wish.
 */
 
@@ -887,7 +927,7 @@ ShapeZR.prototype = {
 	canDown:function(matrix){
 		return isShapeCanMove(this,matrix,'down');
 	},
-	//Move the shape down 
+	//Move the shape down
 	goDown:function(matrix){
 		if (isShapeCanMove(this,matrix,'down')){
 			this.y+=1;
@@ -957,7 +997,7 @@ module.exports.randomShape = randomShape;
 
 var exports = module.exports = {};
 
-var $ = function(id){
+var $$ = function(id){
 	return document.getElementById(id);
 };
 
@@ -1061,7 +1101,7 @@ var aniFrame = window.requestAnimationFrame || window.mozRequestAnimationFrame |
 window.requestAnimationFrame = aniFrame;
 
 
-exports.$ = $;
+exports.$$ = $$;
 exports.extend = extend;
 exports.proxy = proxy;
 
@@ -1072,20 +1112,22 @@ exports.proxy = proxy;
 var utils = require('./utils.js');
 var consts = require('./consts.js');
 
-var $ = utils.$;
+var $$ = utils.$$;
 
 //doms
-var scene = $('scene');
-var side = $('side');
-var info = $('info');
-var preview = $('preview');
-var level = $('level');
-var score = $('score');
-var rewardInfo = $('rewardInfo');
-var reward = $('reward');
-var gameOver = $('gameOver');
-var btnRestart = $('restart');
-var finalScore = $('finalScore');
+var scene = $$('scene');
+var side = $$('side');
+var info = $$('info');
+var preview = $$('preview');
+var level = $$('level');
+var score = $$('score');
+var rewardInfo = $$('rewardInfo');
+var reward = $$('reward');
+var gameOver = $$('gameOver');
+var btnRestart = $$('restart');
+var btnPRestart = $$('p-restart');
+var finalScore = $$('finalScore');
+var finalLevel = $$('finalLevel');
 
 
 //defaults
@@ -1118,26 +1160,26 @@ var getContainerSize = function(maxW,maxH){
 */
 var layoutView = function(container,maxW,maxH){
 	var size = getContainerSize(maxW,maxH);
-	var st = container.style;
+	/*var st = container.style;
 	st.height = size.height + 'px';
 	st.width = size.width + 'px';
-	/*st.marginTop = (-(size.height/2)) + 'px';
-	st.marginLeft = (-(size.width/2)) + 'px';*/
-	st.margin = "auto";
+	st.marginTop = (-(size.height/2)) + 'px';
+	st.marginLeft = (-(size.width/2)) + 'px';
+	st.margin = "auto";*/
 
 	//layout scene
 	scene.height = size.height;
 	scene.width = scene.height / 2;
 
-	var sideW = size.width - scene.width;
+	/*var sideW = size.width - scene.width;
 	side.style.width = sideW+ 'px';
 	if (sideW< SIDE_WIDTH ){
 		info.style.width = side.style.width;
-	}
+	}*/
 	preview.width = 80;
 	preview.height = 80;
 
-	gameOver.style.width = scene.width +'px';
+	/*gameOver.style.width = scene.width +'px';*/
 
 }
 
@@ -1152,6 +1194,7 @@ var tetrisView = {
 	  this.scene = scene;
 	  this.preview = preview;
 	  this.btnRestart = btnRestart;
+	  this.btnPRestart = btnPRestart;
 	  layoutView(this.container,maxW,maxH);
 	  this.scene.focus();
 
@@ -1159,9 +1202,9 @@ var tetrisView = {
 		 rewardInfo.className = 'invisible';
 	  });
 	},
-	// Update the score 
+	// Update the score
 	setScore:function(scoreNumber){
-		score.innerHTML = scoreNumber;	
+		score.innerHTML = scoreNumber;
 	},
 	// Update the finnal score
 	setFinalScore:function(scoreNumber){
@@ -1171,18 +1214,72 @@ var tetrisView = {
 	setLevel:function(levelNumber){
 		level.innerHTML = levelNumber;
 	},
+	// Update the finnal levem
+	setFinalLevel:function(levelNumber){
+		finalLevel.innerHTML = levelNumber;
+	},
 	// Update the extra reward score
 	setReward:function(rewardScore){
 		if (rewardScore>0){
 			reward.innerHTML = rewardScore;
-			rewardInfo.className = 'fadeOutUp animated';	
+			rewardInfo.className = 'fadeOutUp animated';
 		}else{
 			rewardInfo.className = 'invisible';
 		}
 	},
 	// Set game over view
 	setGameOver:function(isGameOver){
-		gameOver.style.display = isGameOver?'block':'none';
+		if (isGameOver) {
+			$('#gameOver').fadeIn();
+			$('#select-indicator').removeClass('d-none');
+			$('#down-indicator').addClass('d-none');
+			$('#rotate-indicator').addClass('d-none');
+
+			$('#gameboy-button-left').unbind('click');
+			$('#gameboy-button-right').unbind('click');
+			$('#gameboy-button-bottom').unbind('click');
+			$('#gameboy-button-double-down').unbind('click');
+
+			$('#gameboy-button-menu').click(function () {
+				window.location.href = '/';
+			});
+			gameMenuStart();
+		} else {
+			$('#gameOver').fadeOut();
+			$('#select-indicator').addClass('d-none');
+			$('#down-indicator').removeClass('d-none');
+			$('#rotate-indicator').removeClass('d-none');
+
+			$('#gameboy-button-menu').unbind('click');
+			gameMenuEnd();
+		}
+	},
+	setGamePause:function(isRunning){
+		if (!isRunning) {
+			$('#gamePause').fadeIn();
+			$('#select-indicator').removeClass('d-none');
+			$('#down-indicator').addClass('d-none');
+			$('#rotate-indicator').addClass('d-none');
+
+			$('#gameboy-button-left').unbind('click');
+			$('#gameboy-button-right').unbind('click');
+			$('#gameboy-button-bottom').unbind('click');
+			$('#gameboy-button-double-down').unbind('click');
+
+			$('#gameboy-button-menu').unbind('click');
+			$('#gameboy-button-menu').click(function () {
+				tetris.unpause();
+			});
+
+			gameMenuStart();
+		} else {
+			$('#gamePause').fadeOut();
+			$('#select-indicator').addClass('d-none');
+			$('#down-indicator').removeClass('d-none');
+			$('#rotate-indicator').removeClass('d-none');
+
+			gameMenuEnd();
+		}
 	}
 };
 

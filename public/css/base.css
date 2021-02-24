@@ -354,6 +354,7 @@ body {
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table {
     max-width: 95%;
     margin: 0 auto;
+    margin-bottom: 28px;
     background: #D75C2D;
     border-radius: 4px;
     padding: 10px 6px;

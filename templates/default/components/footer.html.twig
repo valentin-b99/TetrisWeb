@@ -7,7 +7,7 @@
     {% endif %}
 
     {% if select is defined %}
-        <div id="select-indicator" class="d-flex align-items-center justify-content-center">
+        <div id="select-indicator" class="d-flex align-items-center justify-content-center {% if select != 'true' %}{{ select }}{% endif %}">
             <img src="{{ asset('images/gameboy/screen-footer/double-arrow.svg') }}" alt="︾" class="footer-icon">
             <span>Selectionner</span>
         </div>

@@ -12,7 +12,7 @@
     {% if type is not defined %}
         {% set type = 'button' %}
     {% endif %}
-    <button type="{{ type }}" class="gameboy-screen-button selectable mb-3 {% if class is defined %}{{ class }}{% endif %}">
+    <button type="{{ type }}" {% if id is defined %}id="{{ id }}"{% endif %} class="gameboy-screen-button selectable mb-3 {% if class is defined %}{{ class }}{% endif %}">
         {{ content }}
     </button>
 {% endif %}
