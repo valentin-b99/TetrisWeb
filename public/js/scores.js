@@ -173,6 +173,10 @@ $(function() {
     $('#gameboy-button-rotate').click(back);
     $('#gameboy-button-menu').click(menu);
 
+    $(`${TABLE_SELECTOR} .selectable[href]`).click(function () {
+        window.location.href = $(this).attr('href');
+    });
+
     setSelectIcon();
     setInterval(setSelectIcon, 500);
 

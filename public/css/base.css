@@ -403,17 +403,23 @@ body {
 }
 
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_asc,
-.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_asc.selectable.focus span {
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_asc.selectable.focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_asc.selectable:focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_asc.selectable:hover span {
     background-image: url(../images/sort_asc.png);
 }
 
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_desc,
-.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_desc.selectable.focus span {
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_desc.selectable.focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_desc.selectable:focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting_desc.selectable:hover span {
     background-image: url(../images/sort_desc.png);
 }
 
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting,
-.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting.selectable.focus span {
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting.selectable.focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting.selectable:focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .sorting.selectable:hover span {
     background-image: url(../images/sort_both.png);
 }
 
@@ -424,11 +430,16 @@ body {
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody .selectable.focus,
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody .selectable:focus,
 .gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .selectable.focus span,
-.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .selectable:focus span {
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .selectable:focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table tbody .selectable:hover,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead .selectable:hover span{
     background-color: #F87442;
+    cursor: pointer;
 }
 
-.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable.focus {
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable.focus,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable:focus,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable:hover {
     position: relative;
 }
 
@@ -436,7 +447,9 @@ body {
     display: none;
 }
 
-.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable.focus span {
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable.focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable:focus span,
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table table thead th.selectable:hover span {
     position: absolute;
     top: 0;
     left: 0;
