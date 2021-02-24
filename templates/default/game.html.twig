@@ -32,7 +32,7 @@
                 <h1>Game Over</h1>
                 <h3>Score: <span id="finalScore">0</span></h3>
                 <h4>Niveau: <span id="finalLevel">1</span></h4>
-                <div class="gameboy-screen-menu mt-5" style="max-width: 90%;">
+                <div class="gameboy-screen-menu mt-5">
                     {% include 'default/components/button.html.twig' with {'type': 'button', 'id': 'restart', 'content': 'Rejouer'} %}
                     {% if user != null %}
                         {% include 'default/components/button.html.twig' with {'href': path('user_scores', {'username': user.username}), 'content': 'Mes scores'} %}
@@ -45,7 +45,7 @@
                 <h1>Pause</h1>
                 <h3>Score: <span id="currentScore">0</span></h3>
                 <h4>Niveau: <span id="currentLevel">1</span></h4>
-                <div class="gameboy-screen-menu mt-5" style="max-width: 90%;">
+                <div class="gameboy-screen-menu mt-5">
                     {% include 'default/components/button.html.twig' with {'type': 'button', 'id': 'continue', 'content': 'Continuer'} %}
                     {% include 'default/components/button.html.twig' with {'type': 'button', 'id': 'p-restart', 'content': 'Recommencer'} %}
                     {% include 'default/components/button.html.twig' with {'href': path('index'), 'content': 'Retour au menu', 'class': 'mb-1'} %}
