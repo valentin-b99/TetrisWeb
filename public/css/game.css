@@ -115,6 +115,7 @@
     background: rgb(30, 30, 30, 70%);
     padding: 30px;
     text-align: center;
+    overflow: scroll;
 }
 
 #gameOver h1,

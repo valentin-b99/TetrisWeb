@@ -7,7 +7,7 @@ const gameMenuStart = () => {
         return check;
     };
 
-    const GAMEBOY_CONTENT_SELECTOR = '.gameboy-content';
+    const GAME_MENU = '.game-menu';
 
     const parentIsVisible = elem => elem.parent().css("display") !== "none";
 
@@ -27,8 +27,8 @@ const gameMenuStart = () => {
     const scrollToFocus = () => {
         const currentFocused = getFocused();
         if (currentFocused.length) {
-            $(GAMEBOY_CONTENT_SELECTOR).animate({
-                scrollTop: currentFocused.offset().top - 200
+            $(GAME_MENU).animate({
+                scrollTop: currentFocused.offset().top - 100
             }, 1000);
         }
     };
