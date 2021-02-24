@@ -188,7 +188,7 @@ class DefaultController extends MyAbstractController
         }
         return $this->render('default/scores.html.twig', array(
             'scores' => $scores,
-            'maxResults' => 20,
+            'maxResults' => $maxScoresRes,
             'error' => $error
         ));
     }

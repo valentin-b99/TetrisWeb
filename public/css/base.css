@@ -450,6 +450,10 @@ body {
     border-radius: 4px;
 }
 
+.gameboy .gameboy-screen .gameboy-screen-container .gameboy-screen-table .dataTables_wrapper {
+    overflow: scroll hidden;
+}
+
 
 ::-webkit-scrollbar {
     display: none;

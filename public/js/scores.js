@@ -53,16 +53,40 @@ $(function() {
         if (!currentFocused.length) {
             focusFirst();
         } else {
-            const index = $(TABLE_SELECTOR).find('.selectable').index(currentFocused);
-            if (index <= 0) {
-                currentFocused.removeClass('focus');
-                $(TABLE_SELECTOR).find('.selectable').eq(getNumberSelectable() - 1).addClass('focus');
+            const $dataTableWrapper = $(`${TABLE_SELECTOR} .dataTables_wrapper`);
+            const scrollLeft = $dataTableWrapper.scrollLeft();
+            if (!currentFocused.closest('thead').length && scrollLeft > 0) {
+                $dataTableWrapper.animate({
+                    scrollLeft: scrollLeft - 50,
+                }, 500);
             } else {
-                currentFocused.removeClass('focus');
-                $(TABLE_SELECTOR).find('.selectable').eq(index - 1).addClass('focus');
+                const index = $(TABLE_SELECTOR).find('.selectable').index(currentFocused);
+                if (index <= 0) {
+                    currentFocused.removeClass('focus');
+                    $(TABLE_SELECTOR).find('.selectable').eq(getNumberSelectable() - 1).addClass('focus');
+                } else {
+                    currentFocused.removeClass('focus');
+                    $(TABLE_SELECTOR).find('.selectable').eq(index - 1).addClass('focus');
+                }
+                setSelectIcon();
+                scrollToFocus();
+                const newFocused = getFocused();
+                if (!currentFocused.closest('thead').length) {
+                    const $table = $(`${TABLE_SELECTOR} table`);
+                    const widthDiff = $table.width() - $dataTableWrapper.width();
+                    $dataTableWrapper.animate({
+                        scrollLeft: widthDiff,
+                    }, 500);
+                } else if (newFocused.position().left + (newFocused.width() / 2) < $(TABLE_SELECTOR).width() / 2) {
+                    $dataTableWrapper.animate({
+                        scrollLeft: scrollLeft - 50,
+                    }, 500);
+                } else {
+                    $dataTableWrapper.animate({
+                        scrollLeft: 0,
+                    }, 500);
+                }
             }
-            setSelectIcon();
-            scrollToFocus();
         }
     };
 
@@ -71,16 +95,36 @@ $(function() {
         if (!currentFocused.length) {
             focusFirst();
         } else {
-            const index = $(TABLE_SELECTOR).find('.selectable').index(currentFocused);
-            if (index >= getNumberSelectable() - 1) {
-                currentFocused.removeClass('focus');
-                $(TABLE_SELECTOR).find('.selectable').eq(0).addClass('focus');
+            const $dataTableWrapper = $(`${TABLE_SELECTOR} .dataTables_wrapper`);
+            const $table = $(`${TABLE_SELECTOR} table`);
+            const widthDiff = $table.width() - $dataTableWrapper.width();
+            const scrollLeft = $dataTableWrapper.scrollLeft();
+            if (!currentFocused.closest('thead').length && scrollLeft < widthDiff) {
+                $dataTableWrapper.animate({
+                    scrollLeft: scrollLeft + 50,
+                }, 500);
             } else {
-                currentFocused.removeClass('focus');
-                $(TABLE_SELECTOR).find('.selectable').eq(index + 1).addClass('focus');
+                const index = $(TABLE_SELECTOR).find('.selectable').index(currentFocused);
+                if (index >= getNumberSelectable() - 1) {
+                    currentFocused.removeClass('focus');
+                    $(TABLE_SELECTOR).find('.selectable').eq(0).addClass('focus');
+                } else {
+                    currentFocused.removeClass('focus');
+                    $(TABLE_SELECTOR).find('.selectable').eq(index + 1).addClass('focus');
+                }
+                setSelectIcon();
+                scrollToFocus();
+                const newFocused = getFocused();
+                if (newFocused.closest('thead').length && newFocused.position().left + (newFocused.width() / 2) > $(TABLE_SELECTOR).width() / 2) {
+                    $dataTableWrapper.animate({
+                        scrollLeft: scrollLeft + 50,
+                    }, 500);
+                } else {
+                    $dataTableWrapper.animate({
+                        scrollLeft: 0,
+                    }, 500);
+                }
             }
-            setSelectIcon();
-            scrollToFocus();
         }
     };
 
@@ -111,6 +155,8 @@ $(function() {
         const currentFocused = getFocused();
         if (!currentFocused.length) {
             focusFirst();
+        } else if (currentFocused.attr('href')) {
+            window.location.href = currentFocused.attr('href');
         } else if (!currentFocused.hasClass('disabled')) {
             currentFocused.click();
         }

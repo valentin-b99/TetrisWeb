@@ -13,6 +13,15 @@ $(function() {
 
     const getFocused = () => $(`${MENU_SELECTOR} .selectable.focus`).first();
 
+    const setSelectIcon = () => {
+        const currentFocused = getFocused();
+        if (!currentFocused.length) {
+            $('#select-indicator').addClass('d-none');
+        } else {
+            $('#select-indicator').removeClass('d-none');
+        }
+    };
+
     const scrollToFocus = () => {
         const currentFocused = getFocused();
         if (currentFocused.length) {
@@ -135,15 +144,6 @@ $(function() {
             elemSelectable.addClass('focus');
         }
     });
-
-    const setSelectIcon = () => {
-        const currentFocused = getFocused();
-        if (!currentFocused.length) {
-            $('#select-indicator').addClass('d-none');
-        } else {
-            $('#select-indicator').removeClass('d-none');
-        }
-    };
 
     setSelectIcon();
     setInterval(() => {

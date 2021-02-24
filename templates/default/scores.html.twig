@@ -1,13 +1,64 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}User Scores{% endblock %}
+{% block title %}
+    Top {{ maxResults }} des scores
+{% endblock %}
+
+{% block stylesheets %}
+    <link href="//cdn.datatables.net/1.10.23/css/jquery.dataTables.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/scores.js') }}"></script>
+
+    <script src="//cdn.datatables.net/1.10.23/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready( function () {
+            $('#table-scores').DataTable({
+                paging: false,
+                searching: false,
+                info: false,
+                order: [[ 1, "desc" ]],
+            });
+        });
+    </script>
+{% endblock %}
+
 {% block body %}
-    <h3>TOP {{ maxResults }} SCORES</h3>
+    {% include 'default/components/logo.html.twig' %}
+
+    {% include 'default/components/title.html.twig' with {'content': 'Top ' ~ maxResults ~ ' des scores' } %}
+
     {% if error %}
-        <div class="alert alert-danger">{{ error }}</div>
+        <div class="input-error">
+            {{ error }}
+        </div>
     {% endif %}
 
-    {% for key, score in scores %}
-        <p>{{ key + 1 }}. {{ score.username }}: {{ score.score }}</p>
-    {% endfor %}
+    <div class="gameboy-screen-table">
+        <table id="table-scores">
+            <thead>
+                <tr>
+                    <th class="selectable">Pseudo</th>
+                    <th class="selectable">Score</th>
+                    <th class="selectable">Niv.</th>
+                    <th class="selectable">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for score in scores %}
+                    <tr class="selectable" href="{{ path('user', {'username': score.username}) }}">
+                        <td><small>{{ score.username }}</small></td>
+                        <td>{{ score.score }}</td>
+                        <td>{{ score.level }}</td>
+                        <td><small>{{ score.created_at | date("m/d/Y H:i") }}</small></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock body %}
+
+{% block screenFooter %}
+    {% include 'default/components/footer.html.twig' with {'move': true, 'select': true, 'back': true} %}
+{% endblock %}
