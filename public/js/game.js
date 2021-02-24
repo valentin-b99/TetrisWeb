@@ -618,10 +618,13 @@ Tetris.prototype = {
 			views.setGameOver(this.isGameOver);
 			views.setFinalScore(this.score);
 			views.setFinalLevel(this.level);
-			$('#form_score').val(this.score);
-			$('#form_level').val(this.level);
+
 			const $form = $('form[name="form"]');
-			$.post($form.attr('action'), $form.serialize());
+			if ($form.length) {
+				$('#form_score').val(this.score);
+				$('#form_level').val(this.level);
+				$.post($form.attr('action'), $form.serialize());
+			}
 		}
 		if (!this.running && this.isPause){
 			views.setGamePause(this.running);
