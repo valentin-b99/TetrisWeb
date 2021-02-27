@@ -172,6 +172,14 @@ body {
     letter-spacing: -0.03em;
 }
 
+.gameboy .gameboy-buttons .gameboy-logo {
+    position: absolute;
+    bottom: 40px;
+    left: 17px;
+    width: 14%;
+    transform: rotate(-28deg);
+}
+
 .gameboy .gameboy-footer {
     position: absolute;
     bottom: 0;
