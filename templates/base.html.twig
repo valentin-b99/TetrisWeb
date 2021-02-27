@@ -6,7 +6,7 @@
 
         <!-- Primary Meta Tags -->
         <title>Point.P Tetris - {% block title %}{% endblock %}</title>
-        <meta name="title" content="Point.P Tetris - {% block title %}{% endblock %}">
+        <meta name="title" content="Point.P Tetris - {{ block('title') }}">
         <meta name="description" content="Jeu collaboratif pour Point.P basé sur le jeu Tetris.">
         <link rel="icon" type="image/png" href="{{ asset('images/favicon-tetris-pointp.png') }}" />
         <meta name="keywords" content="pointp, point.p, point-p, tetris">
@@ -14,7 +14,7 @@
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://pointp-tetris.projects.valentin-bonnet.net">
-        <meta property="og:title" content="Point.P Tetris - {% block title %}{% endblock %}">
+        <meta property="og:title" content="Point.P Tetris - {{ block('title') }}">
         <meta property="og:description" content="Jeu collaboratif pour Point.P basé sur le jeu Tetris.">
         <meta property="og:image" content="{{ asset('images/logo-tetris-pointp.png') }}">
         <meta property="og:image:type" content="image/png" />
@@ -24,7 +24,7 @@
         <!-- Twitter -->
         <meta property="twitter:card" content="summary_large_image">
         <meta property="twitter:url" content="https://pointp-tetris.projects.valentin-bonnet.net">
-        <meta property="twitter:title" content="Point.P Tetris - {% block title %}{% endblock %}">
+        <meta property="twitter:title" content="Point.P Tetris - {{ block('title') }}">
         <meta property="twitter:description" content="Jeu collaboratif pour Point.P basé sur le jeu Tetris.">
         <meta property="twitter:image" content="{{ asset('images/logo-tetris-pointp.png') }}">
 
