@@ -62,6 +62,7 @@ const gameMenuStart = () => {
             }
             scrollToFocus();
         }
+        $('#select-indicator').removeClass('d-none');
     };
 
     const focusNext = () => {
@@ -79,6 +80,7 @@ const gameMenuStart = () => {
             }
             scrollToFocus();
         }
+        $('#select-indicator').removeClass('d-none');
     };
 
     const select = () => {
@@ -98,6 +100,10 @@ const gameMenuStart = () => {
         $('#gameboy-button-right').click(focusNext);
         $('#gameboy-button-bottom').click(focusNext);
         $('#gameboy-button-double-down').click(select);
+    }
+
+    if (getFocused().length) {
+        $('#select-indicator').removeClass('d-none');
     }
 };
 

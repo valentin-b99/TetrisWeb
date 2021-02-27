@@ -1246,7 +1246,6 @@ var tetrisView = {
 	setGameOver:function(isGameOver){
 		if (isGameOver) {
 			$('#gameOver').fadeIn();
-			$('#select-indicator').removeClass('d-none');
 			$('#down-indicator').addClass('d-none');
 			$('#rotate-indicator').addClass('d-none');
 
@@ -1272,7 +1271,6 @@ var tetrisView = {
 	setGamePause:function(isRunning){
 		if (!isRunning) {
 			$('#gamePause').fadeIn();
-			$('#select-indicator').removeClass('d-none');
 			$('#down-indicator').addClass('d-none');
 			$('#rotate-indicator').addClass('d-none');
 
