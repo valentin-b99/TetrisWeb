@@ -105,7 +105,7 @@ $(function() {
         }
     };
 
-    const menu = () => window.location.href = '/';
+    const menu = () => window.location.pathname !== '/' ? window.location.href = '/' : null;
 
     $('#gameboy-button-left').click(focusPrev);
     $('#gameboy-button-right').click(focusNext);
