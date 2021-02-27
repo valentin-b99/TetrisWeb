@@ -9,7 +9,7 @@
 {% endblock %}
 
 {% block javascripts %}
-    <script src="{{ asset('js/scores.js') }}"></script>
+    <script src="{{ asset('js/scores.js') }}?v={{ app.request.server.get('APP_VERSION') }}"></script>
 
     <script src="//cdn.datatables.net/1.10.23/js/jquery.dataTables.min.js"></script>
     <script>

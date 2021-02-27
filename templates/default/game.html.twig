@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block stylesheets %}
-    <link rel="stylesheet" href="{{ asset('css/game.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/game.css') }}?v={{ app.request.server.get('APP_VERSION') }}">
 {% endblock %}
 
 {% block body %}
@@ -25,6 +25,8 @@
                         {{ user.username }}
                     {% else %}
                         Non connecté
+                        <br />
+                        <small>Votre score ne sera pas sauvegardé</small>
                     {% endif %}
                 </div>
             </div>
@@ -68,8 +70,8 @@
     <script>
         var tetris;
     </script>
-    <script src="{{ asset('js/game.js') }}"></script>
-    <script src="{{ asset('js/game-menu.js') }}"></script>
+    <script src="{{ asset('js/game.js') }}?v={{ app.request.server.get('APP_VERSION') }}"></script>
+    <script src="{{ asset('js/game-menu.js') }}?v={{ app.request.server.get('APP_VERSION') }}"></script>
     <script>
         (function(){
             tetris = new Tetris('tetris');

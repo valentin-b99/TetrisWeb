@@ -12,7 +12,7 @@
     <script>
         var backPage = true;
     </script>
-    <script src="{{ asset('js/menu.js') }}"></script>
+    <script src="{{ asset('js/menu.js') }}?v={{ app.request.server.get('APP_VERSION') }}"></script>
 {% endblock %}
 
 {% block body %}
