@@ -13,7 +13,11 @@ $(function() {
 
     if (isMobile()) {
         const updateAskFullScreen = () => {
-            $('#ask-full-screen').fadeIn();
+            if (screen.height === window.innerHeight) {
+                $('#ask-full-screen').fadeOut();
+            } else {
+                $('#ask-full-screen').fadeIn();
+            }
         };
 
         updateAskFullScreen();
