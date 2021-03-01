@@ -30,6 +30,7 @@ $(function() {
             } else if (elem.msRequestFullscreen) { /* IE11 */
                 elem.msRequestFullscreen();
             }
+            $('#ask-full-screen').fadeOut();
         }
 
         $('#ask-full-screen').click(function () {
