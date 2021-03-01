@@ -11,16 +11,9 @@ $(function() {
         return check;
     };
 
-    console.error('ok1');
     if (isMobile()) {
-        console.error('ok2');
         const updateAskFullScreen = () => {
-            console.error('ok3');
-            if (screen.width === window.innerWidth) {
-                $('#ask-full-screen').fadeOut();
-            } else {
-                $('#ask-full-screen').fadeIn();
-            }
+            $('#ask-full-screen').fadeIn();
         };
 
         updateAskFullScreen();
