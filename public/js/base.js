@@ -5,6 +5,15 @@ $(function() {
         }, 500);
     });
 
+
+    $('#gameboy-button-sound').click(function() {
+        if (music.paused) {
+            music.play();
+        } else {
+            music.pause();
+        }
+    });
+
     /*
     const isMobile = () => {
         let check = false;
