@@ -4,24 +4,6 @@
 
 {% block javascripts %}
     <script src="{{ asset('js/menu.js') }}?v={{ app.request.server.get('APP_VERSION') }}"></script>
-    <!--<script>
-        $(function() {
-            function openFullscreen() {
-                const elem = document.querySelector("body");
-                if (elem.requestFullscreen) {
-                    elem.requestFullscreen();
-                } else if (elem.webkitRequestFullscreen) { /* Safari */
-                    elem.webkitRequestFullscreen();
-                } else if (elem.msRequestFullscreen) { /* IE11 */
-                    elem.msRequestFullscreen();
-                }
-            }
-
-            $('#body').click(function() {
-                openFullscreen();
-            });
-        });
-    </script>-->
 {% endblock %}
 
 {% block body %}
