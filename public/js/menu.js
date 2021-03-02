@@ -109,6 +109,7 @@ $(function() {
 
     $('#gameboy-button-left').click(focusPrev);
     $('#gameboy-button-right').click(focusNext);
+    $('#gameboy-button-up').click(focusPrev);
     $('#gameboy-button-bottom').click(focusNext);
     $('#gameboy-button-double-down').click(select);
     $('#gameboy-button-rotate').click(back);

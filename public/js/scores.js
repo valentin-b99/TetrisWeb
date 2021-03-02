@@ -128,11 +128,55 @@ $(function() {
         }
     };
 
+    const focusPrevUp = () => {
+        const currentFocused = getFocused();
+        if (!currentFocused.length) {
+            focusFirstLine();
+        } else {
+            if (!currentFocused.closest('tbody').length) {
+                currentFocused.removeClass('focus');
+                const lastSelectable = $(TABLE_SELECTOR).find('tbody .selectable').last();
+                lastSelectable.addClass('focus');
+            } else {
+                const $dataTableWrapper = $(`${TABLE_SELECTOR} .dataTables_wrapper`);
+                const scrollLeft = $dataTableWrapper.scrollLeft();
+                const index = $(TABLE_SELECTOR).find('.selectable').index(currentFocused);
+                if (index <= 0) {
+                    currentFocused.removeClass('focus');
+                    $(TABLE_SELECTOR).find('.selectable').eq(getNumberSelectable() - 1).addClass('focus');
+                } else {
+                    currentFocused.removeClass('focus');
+                    $(TABLE_SELECTOR).find('.selectable').eq(index - 1).addClass('focus');
+                }
+                setSelectIcon();
+                scrollToFocus();
+                const newFocused = getFocused();
+                if (!currentFocused.closest('thead').length) {
+                    const $table = $(`${TABLE_SELECTOR} table`);
+                    const widthDiff = $table.width() - $dataTableWrapper.width();
+                    $dataTableWrapper.animate({
+                        scrollLeft: widthDiff,
+                    }, 500);
+                } else if (newFocused.position().left + (newFocused.width() / 2) < $(TABLE_SELECTOR).width() / 2) {
+                    $dataTableWrapper.animate({
+                        scrollLeft: scrollLeft - 50,
+                    }, 500);
+                } else {
+                    $dataTableWrapper.animate({
+                        scrollLeft: 0,
+                    }, 500);
+                }
+            }
+        }
+    };
+
     const focusNextBottom = () => {
         const currentFocused = getFocused();
         if (!currentFocused.length) {
             focusFirstLine();
         } else {
+            const $dataTableWrapper = $(`${TABLE_SELECTOR} .dataTables_wrapper`);
+            const scrollLeft = $dataTableWrapper.scrollLeft();
             if (!currentFocused.closest('tbody').length) {
                 currentFocused.removeClass('focus');
                 focusFirstLine();
@@ -147,6 +191,16 @@ $(function() {
                 }
                 setSelectIcon();
                 scrollToFocus();
+                const newFocused = getFocused();
+                if (newFocused.closest('thead').length && newFocused.position().left + (newFocused.width() / 2) > $(TABLE_SELECTOR).width() / 2) {
+                    $dataTableWrapper.animate({
+                        scrollLeft: scrollLeft + 50,
+                    }, 500);
+                } else {
+                    $dataTableWrapper.animate({
+                        scrollLeft: 0,
+                    }, 500);
+                }
             }
         }
     };
@@ -168,6 +222,7 @@ $(function() {
 
     $('#gameboy-button-left').click(focusPrev);
     $('#gameboy-button-right').click(focusNext);
+    $('#gameboy-button-up').click(focusPrevUp);
     $('#gameboy-button-bottom').click(focusNextBottom);
     $('#gameboy-button-double-down').click(select);
     $('#gameboy-button-rotate').click(back);

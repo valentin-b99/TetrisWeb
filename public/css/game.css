@@ -62,6 +62,10 @@
     background: #505050;
 }
 
+#hold {
+    background: #505050;
+}
+
 #pseudo {
     display: flex;
     flex-direction: column;
@@ -149,6 +153,34 @@
 #gamePause h3 span,
 #gamePause h4 span {
     color: #D75C2D;
+}
+
+#keyboard-keys hr {
+    border-top: 1px solid #9b9b9b;
+}
+
+#keyboard-keys h3 {
+    color: #ccc;
+    font-size: 15px;
+}
+
+#keyboard-keys .keys {
+    color: #ccc;
+    margin-top: 10px;
+    font-size: 10px;
+}
+
+#keyboard-keys .keys .key {
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+}
+
+#keyboard-keys .keys .key img {
+    height: 25px;
+    margin-right: 5px;
 }
 
 @media screen and (max-width: 500px){
